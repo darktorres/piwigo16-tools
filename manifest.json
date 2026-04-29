@@ -356,7 +356,14 @@
       "download_url": "https://piwigo.org/ext/download.php?rid=6130"
     },
     "piwigomedia.0.9.6": {
-      "filename": "piwigomedia.0.9.6.zip"
+      "filename": "piwigomedia.0.9.6.zip",
+      "extension_id": "501",
+      "extension_name": "PiwigoMedia",
+      "revision_name": "0.9.6",
+      "author_name": "johnnyfive",
+      "extension_description": "PiwigoMedia is a WordPress plugin that allows easy insertion and linking of images hosted in a Piwigo site, into WordPress posts, using the TinyMCE editor.\r\nThe main advantages of PiwigoMedia are:\r\n* Simplicity - simple to use and configure;\r\n* No duplicated media - images are linked from Piwigo’s site, nothing is imported into WordPress;\r\n* Independency - WordPress and Piwigo don’t have to be installed on the same server since PiwigoMedia uses Piwigo’s webapi.",
+      "note": "Previous revision (0.9.6); latest on PEM is 0.9.8 (rid 2804) but its download returns 404",
+      "download_url": "https://piwigo.org/ext/extension_view.php?eid=501"
     },
     "piwigopress.2.31": {
       "filename": "piwigopress.2.31.zip",
