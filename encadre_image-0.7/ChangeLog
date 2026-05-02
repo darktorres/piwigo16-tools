@@ -1,0 +1,36 @@
+0.7:
+    - ajout du traitement récursifs des répertoires en entrée
+    - réécriture du panel résultat pour prendre en compte cet ajout.
+    - retrait de la limitation à 10 cadres (limitation par la mémoire disponible)
+    - retrait de la limitation à 10 sorties (limitation par la mémoire disponible)
+    - corrections de divers bugs
+0.6:
+    - ajout sortie PHPWebGalley
+    - ajout sorties multiples avec redimensionnement
+    - ajout d'un réglage fin sur les paramètres numériques
+0.5:
+    - réorganisation de l'interface graphique
+    - possibilité de redimensionner les images à l'issue de l'encadrement
+0.4.2:  (non diffusée)
+    - optimisation du calcul de la dominante
+    - ajout d'une boîte de progression de l'encadrement des fichiers
+0.4.1:
+    - ajout du  choix de la couleur automatique pour les cadres (calcul de la "dominante" des couleurs de l'image)
+0.4.0:
+    - gestion du slider de la qualité de sortie
+    - suppression du mode ligne de commande
+    - gestion dynamique du nombre de cadres (3 par défaut, 10 au maximum, limité à la saisie, illimité en interne)
+0.3.1: (non diffusée)
+    - ajout du slider pour la qualité de sortie des fichiers
+    - réorganisation du code (création de panels, gestion des évènements en interne)
+0.3:
+	- Ajout du choix de la couleur pour les cadres et la signature.
+0.2.2: première version publique
+	- correction bugs sur version windows (affichage)
+0.2.1:
+	- corrections bugs
+0.2:
+	- ajout d'une IHM pour entrer les paramètres
+
+0.1: version initiale 
+	mode ligne de commande

@@ -1,0 +1,36 @@
+﻿<html>
+<head>
+
+<!-- Detect if Picasa is installed -->
+<script type="text/javascript">
+  var _picasaInstalled = !!(navigator.mimeTypes['application/x-picasa-detect']);
+</script>
+<!--[if gte Picasa 2.0]>
+<script type="text/javascript">
+  _picasaInstalled = true;
+</script>
+<![endif]-->
+
+</head>
+<body>
+
+
+<h2>Picasa2Piwigo - Installazione pulsante</h2>
+
+<script type="text/javascript">	
+  var locparts = new Array();
+  locparts = document.location.href.split('/');
+  locparts.pop();
+  var pbzloc = locparts.join('/') + "/{38C93004-2169-4bd2-904F-9B34F68E2862}.pbz";
+  
+  if (_picasaInstalled) {
+    installmsg = "<br><a href='picasa://importbutton/?url=" + pbzloc + "'>Installare il pulsante Picasa2Piwigo in Picasa</a>";
+    document.write(installmsg);		
+	
+  } else {
+    document.write("Picasa non è installato<br/>");
+  }
+
+</script>
+</body>
+</html>

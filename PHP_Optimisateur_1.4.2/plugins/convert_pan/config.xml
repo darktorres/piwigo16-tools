@@ -1,0 +1,9 @@
+<plugin>
+	<name>ConvertPan</name>
+	<mode>Process</mode>
+	<DIMpanorama>500</DIMpanorama>
+	<DetectMode>name</DetectMode>
+	<NAMEpanorama>_pan</NAMEpanorama>
+	<RatioPan>2.85</RatioPan>
+	<RatioPanThumb>1.7</RatioPanThumb>
+</plugin>

@@ -1,0 +1,263 @@
+ +-----------------------------------------------------------------------+
+ | Mod Name : Tools bar cat                                              |
+ | Mod Version : 0.1                                                     |
+ | Mod Author : FlipFlip <flipflip@free.fr>                              |
+ | Les images proviennent du site http://www.famfamfam.com/              |
+ +-----------------------------------------------------------------------+
+ | This program is free software; you can redistribute it and/or modify  |
+ | it under the terms of the GNU General Public License as published by  |
+ | the Free Software Foundation                                          |
+ |                                                                       |
+ | This program is distributed in the hope that it will be useful, but   |
+ | WITHOUT ANY WARRANTY; without even the implied warranty of            |
+ | MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      |
+ | General Public License for more details.                              |
+ |                                                                       |
+ | You should have received a copy of the GNU General Public License     |
+ | along with this program; if not, write to the Free Software           |
+ | Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, |
+ | USA.                                                                  |
+ +-----------------------------------------------------------------------+
+ 
+ Changelog :
+ - 0.1 : Création du projet
+
+ A faire :
+ - Traduire les messages Javascript;
+ - Traduire toutes les vignettes;
+ - Détecter Javascript pour activer/désactiver la barre;
+
+########################################################
+####### File edit
+##### - template/yoga/admin/cat_modify.tpl
+##### - template/yoga/header.tpl
+####### File or folder add
+##### - modules/tools_bar_cat/images/*
+##### - modules/tools_bar_cat
+##### - tools_bar_cat.js
+##### - tools_bar_cat.css
+########################################################
+
+ATTENTION : pour fonctionner correctement ce mod à besoin que
+javascript soit activer sur votre machine.
+
+Installation :
+#
+#-----[ OPEN ]------------------------------------------
+#
+ template/yoga/admin/cat_modify.tpl
+ 
+#
+#-----[ FIND ]------------------------------------------
+#
+
+    <tr>
+      <td><strong>{L_EDIT_NAME}</strong></td>
+      <td colspan="2">
+        <input type="text" name="name" value="{CAT_NAME}" maxlength="60"/>
+      </td>
+    </tr>
+
+#
+#-----[ AFTER ADD ]--------------------------------------
+#
+
+    <tr>
+      <td rowspan="2"><strong>{lang:tools_bar_cat_title}</strong></td>
+      <td colspan="2">
+        <div id="outils">
+            <img class="out" title="{lang:tools_bar_cat_paragraph}" src="./modules/tools_bar_cat/images/text_pilcrow.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="paragraph();">
+            <img class="out" title="{lang:tools_bar_cat_bold}" src="./modules/tools_bar_cat/images/text_bold.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="bold();">
+            <img class="out" title="{lang:tools_bar_cat_italic}" src="./modules/tools_bar_cat/images/text_italic.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="italic();">
+            <img class="out" title="{lang:tools_bar_cat_under}" src="./modules/tools_bar_cat/images/text_underline.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="under();">
+            <img class="out" title="{lang:tools_bar_cat_barre}" src="./modules/tools_bar_cat/images/text_barre.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="barre();">
+            <img class="out" title="{lang:tools_bar_cat_h1}" src="./modules/tools_bar_cat/images/text_heading_1.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="head_1();">
+            <img class="out" title="{lang:tools_bar_cat_h2}" src="./modules/tools_bar_cat/images/text_heading_2.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="head_2();">
+            <img class="out" title="{lang:tools_bar_cat_h3}" src="./modules/tools_bar_cat/images/text_heading_3.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="head_3();">
+            <img class="out" title="{lang:tools_bar_cat_h4}" src="./modules/tools_bar_cat/images/text_heading_4.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="head_4();">
+            <img class="out" title="{lang:tools_bar_cat_h5}" src="./modules/tools_bar_cat/images/text_heading_5.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="head_5();">
+            <img class="out" title="{lang:tools_bar_cat_h6}" src="./modules/tools_bar_cat/images/text_heading_6.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="head_6();">
+            <img class="out" title="{lang:tools_bar_cat_subscript}" src="./modules/tools_bar_cat/images/text_subscript.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="sub_text();">
+            <img class="out" title="{lang:tools_bar_cat_superscript}" src="./modules/tools_bar_cat/images/text_superscript.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="sup_text();">
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td style="width: 70px;">
+        <div id="outils">
+            <img class="out" title="{lang:tools_bar_cat_sign}" src="./modules/tools_bar_cat/images/text_signature.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="blockquote();">
+            <img class="out" title="{lang:tools_bar_cat_code}" src="./modules/tools_bar_cat/images/text_code.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="code();">
+            <img class="out" title="{lang:tools_bar_cat_comment}" src="./modules/tools_bar_cat/images/text_comment.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="comment();">
+        </div>
+      </td>
+      <td>
+        <div id="outils">
+            <img class="out" title="{lang:tools_bar_cat_list}" src="./modules/tools_bar_cat/images/text_list_bullets.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="list();">
+            <img class="out" title="{lang:tools_bar_cat_link}" src="./modules/tools_bar_cat/images/link.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="link();">
+            <img class="out" title="{lang:tools_bar_cat_email_link}" src="./modules/tools_bar_cat/images/email_link.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="email_link();">
+            <img class="out" title="{lang:tools_bar_cat_image_link}" src="./modules/tools_bar_cat/images/image_link.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="image_link();">
+        </div>
+    </tr>
+
+#
+#-----[ FIND ]------------------------------------------
+#
+        <textarea class="description">{CAT_COMMENT}</textarea>
+        
+#
+#-----[ REPLACE WITH ]----------------------------------
+#
+        <textarea name="comment" rows="5" class="description">{CAT_COMMENT}</textarea>
+
+#
+#-----[ FIND ]------------------------------------------
+#
+    <tr>
+      <td><strong>{L_EDIT_COMMENT}</strong></td>
+      <td colspan="2">
+        <textarea name="comment" rows="5" class="description">{CAT_COMMENT}</textarea>
+      </td>
+    </tr>
+
+#
+#----[ AFTER ADD ]--------------------------------------
+#
+    <tr>
+      <td>
+        &nbsp;
+      </td>
+      <td colspan="2" style="align: right;">
+        <div id="outils">
+            <img class="out" title="{lang:tools_bar_cat_up_area}" src="./modules/tools_bar_cat/images/arrow_down.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="up_area();">
+            <img class="out" title="{lang:tools_bar_cat_down_area}" src="./modules/tools_bar_cat/images/arrow_up.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="down_area();">
+        </div>
+      </td>
+    </tr>
+
+#
+#---- [ CLOSE ] ----------------------------------------
+#
+  CLOSE cat_modify.tpl
+
+########################################################
+#
+#-----[ OPEN ]------------------------------------------
+#
+ template/yoga/header.tpl
+ 
+#
+#-----[ FIND ]------------------------------------------
+#
+
+<link rel="stylesheet" type="text/css" media="print" href="template/yoga/print.css">
+
+#
+#----[ AFTER ADD ]-------------------------------------
+#
+<link rel="stylesheet" type="text/css" href="modules/tools_bar_cat/tools_bar_cat.css">
+
+#
+#---- [ CLOSE ] ----------------------------------------
+#
+  CLOSE header.tpl
+  
+########################################################
+
+#
+#-----[ OPEN ]------------------------------------------
+#
+ language/en_UK.iso-8859-1/admin.lang.php
+ 
+#
+#-----[ FIND ]------------------------------------------
+#
+ ?>
+
+#
+#---- [ AFTER ADD ] ------------------------------------
+#
+
+// BEGIN MOD TOOLS_BAR_CATEGORY
+$lang['tools_bar_cat_title'] = 'Mise en page';
+$lang['tools_bar_cat_paragraph'] = 'Paragraphe';
+$lang['tools_bar_cat_bold'] = 'Bold';
+$lang['tools_bar_cat_italic'] = 'Italic';
+$lang['tools_bar_cat_under'] = 'Under';
+$lang['tools_bar_cat_barre'] = 'Barrer';
+$lang['tools_bar_cat_h1'] = 'h1';
+$lang['tools_bar_cat_h2'] = 'h2';
+$lang['tools_bar_cat_h3'] = 'h3';
+$lang['tools_bar_cat_h4'] = 'h4';
+$lang['tools_bar_cat_h5'] = 'h5';
+$lang['tools_bar_cat_h6'] = 'h6';
+$lang['tools_bar_cat_subscript'] = 'A TROUVER';
+$lang['tools_bar_cat_superscript'] = 'Exposant';
+$lang['tools_bar_cat_sign'] = 'Signature';
+$lang['tools_bar_cat_code'] = 'Code';
+$lang['tools_bar_cat_comment'] = 'Comment';
+$lang['tools_bar_cat_list'] = 'Liste';
+$lang['tools_bar_cat_link'] = 'Link';
+$lang['tools_bar_cat_email_link'] = 'E-mail';
+$lang['tools_bar_cat_image_link'] = 'Image';
+$lang['tools_bar_cat_up_area'] = 'Up';
+$lang['tools_bar_cat_down_area'] = 'Down';
+// END MOD TOOLS_BAR_CATEGORY
+
+#
+#---- [ CLOSE ] ----------------------------------------
+#
+  CLOSE admin.lang.php
+  
+########################################################
+
+#
+#-----[ OPEN ]------------------------------------------
+#
+ language/fr_FR.iso-8859-1/admin.lang.php
+ 
+#
+#-----[ FIND ]------------------------------------------
+#
+ ?>
+
+#
+#---- [ AFTER ADD ] ------------------------------------
+#
+
+// BEGIN MOD TOOLS_BAR_CATEGORY
+$lang['tools_bar_cat_title'] = 'Mise en page';
+$lang['tools_bar_cat_paragraph'] = 'Paragraphe';
+$lang['tools_bar_cat_bold'] = 'Gras';
+$lang['tools_bar_cat_italic'] = 'Italic';
+$lang['tools_bar_cat_under'] = 'Souligner';
+$lang['tools_bar_cat_barre'] = 'Barrer';
+$lang['tools_bar_cat_h1'] = 'h1';
+$lang['tools_bar_cat_h2'] = 'h2';
+$lang['tools_bar_cat_h3'] = 'h3';
+$lang['tools_bar_cat_h4'] = 'h4';
+$lang['tools_bar_cat_h5'] = 'h5';
+$lang['tools_bar_cat_h6'] = 'h6';
+$lang['tools_bar_cat_subscript'] = 'A TROUVER';
+$lang['tools_bar_cat_superscript'] = 'Exposant';
+$lang['tools_bar_cat_sign'] = 'Signature';
+$lang['tools_bar_cat_code'] = 'Code';
+$lang['tools_bar_cat_comment'] = 'Commentaire';
+$lang['tools_bar_cat_list'] = 'Liste';
+$lang['tools_bar_cat_link'] = 'Lien';
+$lang['tools_bar_cat_email_link'] = 'E-mail';
+$lang['tools_bar_cat_image_link'] = 'Image';
+$lang['tools_bar_cat_up_area'] = 'Agrandir';
+$lang['tools_bar_cat_down_area'] = 'Réduire';
+// END MOD TOOLS_BAR_CATEGORY
+
+#
+#---- [ CLOSE ] ----------------------------------------
+#
+  CLOSE admin.lang.php
+  
+########################################################
+
+
+Créé le répertoire modules/ si il n'existe pas à la racine de
+PhpWebGallery, décompressé le fichier tools_bar_cat.zip puis
+transférer le dossier et les fichiers templates modifiés.

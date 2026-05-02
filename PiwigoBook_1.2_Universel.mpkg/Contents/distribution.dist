@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-script minSpecVersion="1.000000" authoringTool="com.apple.PackageMaker" authoringToolVersion="3.0.4" authoringToolBuild="179">
+    <title>PiwigoBook</title>
+    <options customize="never" allow-external-scripts="no" rootVolumeOnly="true"/>
+    <volume-check script="pm_volume_check();"/>
+    <script>function pm_volume_check() {
+  if(!(my.target.availableKilobytes > 20 * 1024 * 1024)) {
+    my.result.title = 'Failure';
+    my.result.message = 'Pas assez de place sur le disque';
+    my.result.type = 'Fatal';
+    return false;
+  }
+  return true;
+}
+</script>
+    <background file="background" alignment="topleft" scaling="tofit"/>
+    <welcome file="Welcome.rtfd"/>
+    <license file="License"/>
+    <choices-outline>
+        <line choice="choice0"/>
+    </choices-outline>
+    <choice id="choice0" title="PiwigoBook">
+        <pkg-ref id="M.S-Soft.PiwigoBook.pkg"/>
+    </choice>
+    <pkg-ref id="M.S-Soft.PiwigoBook.pkg" installKBytes="26124" version="1.2" auth="Root">file:./Contents/Packages/piwigobook.pkg</pkg-ref>
+    <pkg-ref id="M.S-Soft.PiwigoBook.pkg">
+        <relocate search-id="pkmktoken4">
+            <bundle id=""/>
+        </relocate>
+    </pkg-ref>
+    <locator>
+        <search id="pkmktoken4-1" type="component">
+            <bundle CFBundleIdentifier="" path="/Applications/PiwigoBook.app"/>
+        </search>
+        <search id="pkmktoken4-0" type="script" script="pkmktoken4_combined()">
+            <script>
+function pkmktoken4_combined() {
+	function pkmk_add_results_to_array(results, array) {
+		for(i = 0; i &lt; results.length; i++)
+			array.push(results[i]);
+	}
+	var result = new Array();
+	var search;
+	search = my.search.results['pkmktoken4-1'];
+	if(search) pkmk_add_results_to_array(search, result);
+	return result;
+}
+</script>
+        </search>
+        <search type="script" id="pkmktoken4" script="pkmktoken4_final()">
+            <script>
+function pkmktoken4_final() {
+	var combined = my.search.results['pkmktoken4-0'];
+	return combined;
+}
+</script>
+        </search>
+    </locator>
+</installer-script>

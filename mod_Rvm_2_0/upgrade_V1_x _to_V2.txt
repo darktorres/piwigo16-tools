@@ -1,0 +1,14 @@
+FRANCAIS
+********
+
+Il n'y a pas de procédure pour mettre à jour une version 1.x du MOD RVM vers la version 2. Il 
+faut désinstaller la version précédente en reprenant la procédure d'installation de l'ancienne
+version à l'envers avant d'installer la version 2 du MOD.
+
+
+ENGLISH
+*******
+
+There is no process to update a 1.x version of RVM MOD towards version 2. One needs to uninstall
+the preceding version by taking again the install process of the old version for back before
+installing version 2 of the MOD.

@@ -1,0 +1,177 @@
+#! /bin/bash
+
+# Version 0.1 - 2008-02-09 22:40 EST
+
+# Verify ImageMagick is present
+which convert >/dev/null
+if [ $? != 0 ]
+then
+  echo Please install ImageMagick to proceed
+  exit 1
+fi
+
+which ffmpeg >/dev/null
+if [ $? != 0 ]
+then
+  echo Please install ffmpeg to proceed
+  exit 1
+fi
+
+# Define default parameters
+MAX_PHOTO_LENGTH=1024  # Length of the biggest side for the resized photo
+TN_MAX_PHOTO_LENGTH=128  # Length of the biggest side for the thumbnail\
+QUALITY=80 #COmpression quality
+KEEP_HIGH=0
+
+MAX_VIDEO_LENGTH=360
+TN_MAX_VIDEO_LENGTH=$TN_MAX_PHOTO_LENGTH
+VIDEO_BITRATE=300kb
+
+JPEG_EXTENSIONS="JPG jpg JPEG jpeg"
+JPEG_FINAL_EXTENSION="jpg" #Uniformed JPEG extension
+VIDEO_EXTENSIONS="mod MOD mpg MPG avi AVI"
+ALL_EXTENSIONS="$JPEG_EXTENSIONS $VIDEO_EXTENSIONS"
+
+HIGHDIR=pwg_high
+TNDIR=thumbnail
+TNPREFIX=TN-
+
+# Resize photo
+function photo_resize
+{
+  # Move original
+  DIRNAME=`dirname $1`
+  BASENAME=`basename $1`
+  HIGHNAME=$DIRNAME/$HIGHDIR/$BASENAME
+  TNNAME=$DIRNAME/$TNDIR/${TNPREFIX}${BASENAME}
+  convert -auto-orient $1 $HIGHNAME
+
+  # Get size
+  IDENTIFY="`identify $HIGHNAME | sed s/JPEG/^/g | cut -d^ -f2 | cut -d\  -f2`"
+  S1="`echo $IDENTIFY | cut -dx -f1`"
+  S2="`echo $IDENTIFY | cut -dx -f2`"
+  if [ $? != 0 ]; then			
+    echo "Error reading size of $1"
+    exit 1
+  fi
+  if [ "$S1" -gt "$S2" ]
+  then
+    MIN_LENGTH=$[$S2*$MAX_PHOTO_LENGTH/$S1]
+    TN_MIN_LENGTH=$[$S2*$TN_MAX_PHOTO_LENGTH/$S1]
+
+    echo "  new size: ${MAX_PHOTO_LENGTH}x${MIN_LENGTH}"
+    convert -resize ${MAX_PHOTO_LENGTH}x${MIN_LENGTH} -quality $QUALITY $HIGHNAME $1
+    convert -resize ${TN_MAX_PHOTO_LENGTH}x${TN_MIN_LENGTH} -quality $QUALITY $HIGHNAME $TNNAME
+  else
+    MIN_LENGTH=$[$S1*$MAX_PHOTO_LENGTH/$S2]
+    TN_MIN_LENGTH=$[$S1*$TN_MAX_PHOTO_LENGTH/$S2]
+
+    echo "  new size: ${MIN_LENGTH}x${MAX_PHOTO_LENGTH}"
+    convert -resize ${MIN_LENGTH}x${MAX_PHOTO_LENGTH} -quality $QUALITY $HIGHNAME $1
+    convert -resize ${TN_MIN_LENGTH}x${TN_MAX_PHOTO_LENGTH} -quality $QUALITY $HIGHNAME $TNNAME
+  fi
+}
+
+# Resize and convert video
+function video_resize
+{
+  # Move original
+  DIRNAME=`dirname $1`
+  BASENAME=`basename $1 $2`
+  HIGHNAME=$DIRNAME/$HIGHDIR/$BASENAME$2
+  NAME=$DIRNAME/${BASENAME}flv
+  TNNAME=$DIRNAME/$TNDIR/$TNPREFIX${BASENAME}jpg
+  mv $1 $HIGHNAME
+
+echo Get size
+  # Get size
+  ffmpeg -i $HIGHNAME 2> /tmp/ffmpeg_info.txt
+  FFMPEG=`grep Video /tmp/ffmpeg_info.txt | sed s/Video/^/g | cut -d^ -f2`
+  rm -f /tmp/ffmpeg_info.txt
+  S1="`echo $FFMPEG | sed s/Video/^/g | cut -d^ -f2 | cut -dx -f1 | sed 's/\(.*\)\ /\1^/' | cut -d^ -f2`"
+  S2="`echo $FFMPEG | sed s/Video/^/g | cut -d^ -f2 | cut -dx -f2 | cut -d, -f1`"
+  if [ $? != 0 ]; then			
+    echo "Error reading size of $1"
+    exit 1
+  fi
+
+  if [ "$S1" -gt "$S2" ]
+  then
+    NS1=$MAX_VIDEO_LENGTH
+    NS2=$[$S2*$MAX_VIDEO_LENGTH/$S1]
+    TNS1=$TN_MAX_VIDEO_LENGTH
+    TNS2=$[$S2*$TN_MAX_VIDEO_LENGTH/$S1]
+  else
+    NS1=$[$S2*$MAX_VIDEO_LENGTH/$S1]
+    NS2=$MAX_VIDEO_LENGTH
+    TNS1=$[$S2*$TN_MAX_VIDEO_LENGTH/$S1]
+    TNS2=$TN_MAX_VIDEO_LENGTH
+  fi
+
+  echo "  new size: ${NS1}x${NS2}"
+  ffmpeg -y -i $HIGHNAME -s ${NS1}x${NS2} -vcodec flv -b $VIDEO_BITRATE -ac 1 -ar 22050 -ab 56k $NAME
+  ffmpeg -y -i $HIGHNAME -vcodec mjpeg -vframes 1 -an -f rawvideo $TNNAME
+  mogrify -resize ${TNS1}x${TNS2} -quality $QUALITY $TNNAME
+}
+
+
+# Function recursive treatement
+function dir_resize
+{
+  # Treat current directory
+  echo Processing directory: $1
+
+  # Create needed subdirectories
+  FULL_ALL_EXTENSIONS=`echo $ALL_EXTENSIONS | sed s_\ _\ $1/*._g`
+  NB_FILES=`ls $1/*.$FULL_ALL_EXTENSIONS 2> /dev/null | wc -l`
+  if [ "$NB_FILES" -gt 0 ]
+  then
+    mkdir $2/$HIGHDIR
+    mkdir $2/$TNDIR
+
+    # Uniform extensions and copy photo files
+    for EXT in $JPEG_EXTENSIONS
+    do
+      for FILE in `find $1  -maxdepth 1 -name "*.$EXT"`
+      do
+        echo Processing $FILE
+        NEWNAME=`basename $FILE $EXT`
+        cp $FILE $2/${NEWNAME}${JPEG_FINAL_EXTENSION}
+
+        photo_resize $2/${NEWNAME}${JPEG_FINAL_EXTENSION}
+      done 
+    done
+
+    # Copy video files
+    for EXT in $VIDEO_EXTENSIONS
+    do
+      for FILE in `find $1  -maxdepth 1 -name "*.$EXT"`
+      do
+        echo Processing $FILE
+        NEWNAME=`basename $FILE`
+        cp $FILE $2/$NEWNAME
+
+        video_resize $2/$NEWNAME $EXT
+      done 
+    done
+  fi
+
+
+  # Treat sub-directories
+  for DIR in `find $1 -mindepth 1 -maxdepth 1 -type d | sed s_.*/__`
+  do
+    echo Going to sub-directory $1/$DIR
+    mkdir $2/$DIR
+    dir_resize $1/$DIR $2/$DIR
+  done
+  
+}
+
+mkdir $2
+dir_resize $1 $2
+
+if [ "$KEEP_HIGH" -eq 0 ]
+then
+  find $2 -name $HIGHDIR -exec rm -rf {} \;
+fi
+

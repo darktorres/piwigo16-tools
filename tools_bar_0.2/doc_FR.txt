@@ -1,0 +1,158 @@
++-----------------------------------------------------------------------+
+| Mod           : tools_bar                                             |
+| last update   : $Date: 2006/01/18                                     |
+| last modifier : $Author: FlipFlip <fliflip@free.fr>                   |
+| revision      : $Revision: 0.2                                        |
++-----------------------------------------------------------------------+
+| This program is free software; you can redistribute it and/or modify  |
+| it under the terms of the GNU General Public License as published by  |
+| the Free Software Foundation                                          |
+|                                                                       |
+| This program is distributed in the hope that it will be useful, but   |
+| WITHOUT ANY WARRANTY; without even the implied warranty of            |
+| MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      |
+| General Public License for more details.                              |
+|                                                                       |
+| You should have received a copy of the GNU General Public License     |
+| along with this program; if not, write to the Free Software           |
+| Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, |
+| USA.                                                                  |
++-----------------------------------------------------------------------+
+
+*** HISTORIQUE ***
+0.1 : 	Création du projet.
+0.2 :   Ajout de fonctions :
+          - Commentaire;
+          - Code.
+        Nouvelle icônes provenant du site http://www.famfamfam.com.
+        Reprise du focus sur le bloc texte lorsque l'on clic sur un bouton.
+******************
+
+---- Intro -----
+Le but de ce module est d'avoir une barre d'outils pour la publication 
+de news avec le mod News 3 final. Cette barre permet de générer le 
+BBcode utilisable avec News 3. Pour réaliser ce mod je me suis basé sur : 
+http://developpeur.journaldunet.com/tutoriel/css/020219css_barreoutils.shtml
+----------------
+
+1 - programmes nécessaires
+    - Un éditeur de texte;
+    - Avoir installé correctement le mod News 3 (http://cestludovic.free.fr/photo/category.php?cat=67)
+    
+    - Fichiers à éditer : news.tpl, header.tpl, common.lang.php
+
+2 - Comment l'installer ?
+------ FILE --------------
+         news.tpl
+--------------------------
+Remplacer ligne 30 :
+    <form action="{F_ACTION}" method="POST">
+
+Par :
+    <form action="{F_ACTION}" method="POST" name="publie">
+
+Après ligne 33 :
+  <table>
+    <tr>
+      <td><strong>{lang:title}</strong></td>
+      <td>
+        <input name="title" type="text" size="50" maxlength="50" value="{form.TITLE}"/>
+      </td>
+    </tr>
+
+Ajouter :
+    <!-- Outils de mise en page -->
+    <tr>
+        <td><strong>{lang:tools_bar_title}</strong></td>
+        <td>
+            <div id="outils">
+                <img class="out" title="{lang:tools_bar_bold}" src="./template/VOTRE_TEMPLATE/admin/images/tools_bar/bold.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="bold();">
+                <img class="out" title="{lang:tools_bar_italic}" src="./template/VOTRE_TEMPLATE/admin/images/tools_bar/italic.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="italic();">
+                <img class="out" title="{lang:tools_bar_under}" src="./template/VOTRE_TEMPLATE/admin/images/tools_bar/underline.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="under();">
+                <img class="out" title="{lang:tools_bar_color} "src="./template/VOTRE_TEMPLATE/admin/images/tools_bar/font_colors.gif" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="color();">
+                <img class="out" title="{lang:tools_bar_size}" src="./template/VOTRE_TEMPLATE/admin/images/tools_bar/font_size.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="size();">
+                <img class="out" title="{lang:tools_bar_image}" src="./template/VOTRE_TEMPLATE/admin/images/tools_bar/image_link.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="image();">
+                <img class="out" title="{lang:tools_bar_link}" src="./template/VOTRE_TEMPLATE/admin/images/tools_bar/link.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="link();">
+                <img class="out" title="{lang:tools_bar_mail}" src="./template/VOTRE_TEMPLATE/admin/images/tools_bar/email_link.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="link_mail();">
+                <img class="out" title="{lang:tools_bar_quote}" src="./template/VOTRE_TEMPLATE/admin/images/tools_bar/comment.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="quote();">
+                <img class="out" title="{lang:tools_bar_code}" src="./template/VOTRE_TEMPLATE/admin/images/tools_bar/code.png" align="middle" onMouseOver="this.className='over';" onMouseOut="this.className='out';" onclick="code();">
+            </div>
+        </td>
+    </tr>
+    <!-- Fin de Outils de mise en page -->
+
+Remplacer la valeur "VOTRE_TEMPLATE" par le nom de votre template.
+
+-------------------------------
+
+---- FILE ---------
+    header.tpl
+-------------------
+Arpès :
+    <link rel="stylesheet" type="text/css" media="print" href="template/yoga-dark/print.css">
+
+Ajouté :
+    <link rel="stylesheet" type="text/css" href="template/VOTRE_TEMPLATE/tools_bar.css">
+
+Après :
+    <script type="text/javascript" src="include/scripts.js"></script>
+
+Ajouter :
+    <script type="text/javascript" src="template/VOTRE_TEMPLATE/admin/tools_bar.js"></script>
+
+Remplacer la valeur "VOTRE_TEMPLATE" par le nom de votre template.
+
+-------------------------------
+
+---- FILE -------------------------
+  fr_FR.iso-8859-1/admin.lang.php
+-----------------------------------
+Avant ?> ajouter :
+
+// BEGIN MOD TOOLS_BAR
+$lang['tools_bar_title'] = 'Mise en page';
+$lang['tools_bar_bold'] = 'Gras';
+$lang['tools_bar_italic'] = 'Italic';
+$lang['tools_bar_under'] = 'Souligné';
+$lang['tools_bar_color'] = 'Couleur du texte';
+$lang['tools_bar_size'] = 'Taille du texte';
+$lang['tools_bar_image'] = 'Insérer une image';
+$lang['tools_bar_link'] = 'Insérer un lien Web';
+$lang['tools_bar_mail'] = 'Insérer une adresse mail';
+$lang['tools_bar_quote'] = 'Insérer un commentaire';
+$lang['tools_bar_code'] = 'Insérer du code';
+// END MOD TOOLS_BAR
+
+------------------------------------
+
+---- FILE -------------------------
+  en_UK.iso-8859-1/admin.lang.php
+-----------------------------------
+Avant ?> ajouter : 
+// BEGIN MOD TOOLS_BAR
+$lang['tools_bar_title'] = 'Mise en page';
+$lang['tools_bar_bold'] = 'Bold';
+$lang['tools_bar_italic'] = 'Italic';
+$lang['tools_bar_under'] = 'Underline';
+$lang['tools_bar_color'] = 'Text color';
+$lang['tools_bar_size'] = 'Text size';
+$lang['tools_bar_image'] = 'Insert image';
+$lang['tools_bar_link'] = 'Insert web link';
+$lang['tools_bar_mail'] = 'Insert mail link';
+$lang['tools_bar_quote'] = 'Insert comment';
+$lang['tools_bar_code'] = 'Insert code';
+// END MOD TOOLS_BAR
+
+------------------------------------
+
+Envoyé sur votre FTP les fichiers suivants :
+- fr_FR.iso-8859-1/admin.lang.php;
+- en_UK.iso-8859-1/admin.lang.php;
+- VOTRE_TEMPLATE/news.tpl;
+- VOTRE_TEMPLATE/header.tpl;
+- VOTRE_TEMPLATE/tools_bar.css
+- VOTRE_TEMPLATE/admin/tools_bar.js;
+- VOTRE_TEMPLATE/admin/images/tools_bar/*.gif, *.png.
+
+Maintenant lorsque vous rédigerez une news une barre d'outils apparait
+au dessus du champs "Description".

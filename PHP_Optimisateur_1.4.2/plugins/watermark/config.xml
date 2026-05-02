@@ -1,0 +1,6 @@
+<plugin>
+	<name>Watermark</name>
+	<mode>Before</mode>
+	<waterFILE>logo.png</waterFILE>
+	<waterALPHA>80</waterALPHA>
+</plugin>

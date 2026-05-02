@@ -1,0 +1,33 @@
+; Defined parameters
+
+; Installation Directory of xnview
+; Répertoire d'installation de xnview
+DirXnView=C:\Program Files\XnView
+
+; Directory of Pictures Album
+; Répertoire des photos de l'album
+DirAlbum=F:\Album
+
+; Directory of treated pictures for FTP
+; Répertoire où vont se retrouver les images traitées
+DirFTP=C:\Docume~1\Ruben\Bureau\FTP
+
+; Max Width of normal picture
+; Max Largeur des images normales
+NormalMaxW=0
+
+; Min Height of normal picture
+; Max Hauteur des images normales
+NormalMaxH=350
+
+; Thumbnail prefix
+; Préfixe des miniatures
+TNPrefix=TN-
+
+; Max Width of thumbnail picture
+; Max Largeur des miniatures
+TNMaxW=128
+
+; Min Height of thumbnail picture
+; Max Hauteur des miniatures
+TNMaxH=128

@@ -1,0 +1,44 @@
+########################################################
+# INSTALL Rep2Thumb 0.5
+# Script de création d'une galerie pour PhpWebGallery               
+#                                                      
+# Gothico (c) 2007                                  
+# gothico@free.fr   
+#
+# Contributeur :
+# Madsen C. 25/01/2006                                     
+########################################################
+
+
+Installation :
+
+1/ Copiez le fichier script Rep2Thumb.sh où vous le souhaitez.
+Notez qu'il est conseillé pour des raisons de facilités d'utilisations, de placer ce script en racine de votre répertoire d'archive de vos photos.
+(exemple : /home/Photos/ )
+
+2/ Configurez votre script en l'éditant (cf. paragraphe de configuration).
+
+3/ Le script peut se lancer avec ou sans paramètre (cf. README pour plus de détails).
+	Paramètre 1 = répertoire des photos.
+	Paramètre 2 = nom de la galerie.
+	Paramètre 3 = nombre de récursivité de lecture du répertoire photos source (de 1 à 5 maxi).
+	Paramètre 4 = gestion des photos hautes défénitions.
+
+
+Pré-requis :
+
+Vous devez avoir préalablement installé le logiciel ImageMagick.
+Pour les personnes sous debian, un simple apt-get install imagemagick suffira.
+Pour plus d'information : http://www.imagemagick.org/script/index.php
+
+
+Configuration : 
+
+Pour un bon fonctionnement, le script a besoin de connaitre certaines informations importantes comme le chemin de vos WebGallery (CHEMIN_WEBGALLERY) ou encore le nom du répertoire de vos miniatures, etc...
+Référez vous à la partie "## CONFIGURATION" du script pour une configuration complète.
+
+
+Une question, une correction, une amélioration, contactez moi par mail ou par le biais du forum PWG.
+http://forum.phpwebgallery.net/viewtopic.php?id=5522
+
+Enjoy ;o)

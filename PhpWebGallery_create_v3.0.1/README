@@ -1,0 +1,124 @@
+######################################################################################################
+# Taltan - http://www.taltan.fr - ola.taltan_AT_laposte.net                                          #
+# http://www.taltan.fr/tag/PhpWebGallery                                                             #
+######################################################################################################
+# Script PhpWebGallery_create_v3.0.1.sh                                                                #
+# Licence : GNU / GPL                                                                                #
+######################################################################################################
+# Inspiré du script Rep2Thumb.sh de Gothico                                                          #
+#    http://forum.phpwebgallery.net/viewtopic.php?id=5522                                            #
+# Inspiré du script gallery.sh de wiloo                                                              #
+#    http://forum.phpwebgallery.net/viewtopic.php?pid=37829                                          #
+######################################################################################################
+# Script de création de galerie pour PhpWebGallery                                                   #
+# A intégrer dans les nautilus script (applicable aux fichiers selectionnés)                         #
+# Création de l'arborescence                                                                         #
+# Création de miniatures                                                                             #
+# Création de photos redimensionnées                                                                 #
+######################################################################################################
+# Dépendances                                                                                        #
+######################################################################################################
+#  - Nécessite le paquet imagemagick : http://doc.ubuntu-fr.org/imagemagick                          #
+#  - Nécessite le paquet zenity                                                                      #
+#    => sudo apt-get install imagemagick zenity                                                      #
+######################################################################################################
+# 02/09/06 - v1.0   - Création                                                                       #
+# 17/07/07 - v2.0   - Ajout différents test avants éxécution                                         #
+#                   - Ajout de l'interface zenity                                                    #
+# 21/07/07 - v2.1   - Fix bug orientation de la photo avec des noms de fichier avec des espaces      #
+# 23/07/07 - v3.0   - Réorganisation                                                                 #
+#                   - Rajout de la fonctionnalité traitement d'un dossier recursivement              #
+#                   - Rajout de la fonctionnalité stand alone (sans selection de dossier ou fichier) #
+# 26/08/07 - v3.0.1 - Rajout variable compression photos miniatures                                  #
+######################################################################################################
+Détails sur :
+http://www.taltan.fr/tag/PhpWebGallery
+
+#######################
+## DESCRIPTION       ##
+#######################
+Script bash de génération automatique de galeries PhpWebGallery pour Linux.
+
+---------------
+Sur dossier
+---------------
+Soit à partir du navigateur de fichier en sélectionnant un dossier à traiter, soit en exécutant directement le script :
+
+=> Traitement récursif d'un dossier complet, crée un clone au format PWG de l'arborescence (sous-dossier compris) du dossier choisi, prêt à être uploader dans PWG. Il ne reste plus qu'a uploader le dossier sur le Web.
+
+---------------
+Sur photos
+---------------
+Soit à partir du navigateur de fichier en sélectionnant les photos à traiter, soit en exécutant directement le script :
+
+=> Créer une galerie au format PWG à partir des photos selectionnées Pwg, crée un dossier. Il ne reste plus qu'a uploader le dossier sur le Web.
+
+
+1. Demande du nom de la galerie
+2. Crée les dossier nécessaire dans le dossier courant
+3. Traite les images originales et les copie, 3 choix possibles
+   - Aucun, déplacement de l'original
+   - Augmente la compression en gardant la résolution originale
+   - Réduit la résolution originale sans compression
+4. Création des images affichées dans la galerie
+5. Création des miniatures
+
+Crée une arborescence prêt à être uploader de la forme
+
+|+- Gallerie_test
+| |+- pwg_high
+| | |-- img_01.jpg
+| | |-- img_02.jpg
+| | |-- img_03.jpg
+| |+- thumbnail
+| | |-- TN-img_01.jpg
+| | |-- TN-img_02.jpg
+| | |-- TN-img_03.jpg
+| |-- img_01.jpg
+| |-- img_02.jpg
+| |-- img_03.jpg
+
+#######################
+## DEPENDANCES       ##
+#######################
+ - Nécessite le paquet imagemagick : http://doc.ubuntu-fr.org/imagemagick
+ - Nécessite le paquet zenity : http://www.agu3l.org/article.php3?id_article=25
+   => $ sudo apt-get install imagemagick zenity
+
+#######################
+## MISE EN PLACE     ##
+####################### 
+---------------
+Via les nautilus script de gnome : http://doc.ubuntu-fr.org/nautilus_scripts
+---------------
+Placer le script PhpWebGallery_create_v3.0.sh dans le dossier ~/.gnome2/nautilus-scripts, puis le rendre exécutable
+ => $ chmod +x ~/.gnome2/nautilus-scripts/PhpWebGallery_create_v3.0.sh
+Exécution :
+
+    * Soit via le nautilus scripts, sélectionner les photos (ou un dossier) puis clic droit / Scripts / PhpWebGallery_create.sh
+    * Soit en stand alone en exécutant directement ~/.gnome2/nautilus-scripts/PhpWebGallery_create_v3.0.sh sans paramêtre, vous pouvez également rajouter un lanceur dans le tableau de bord
+
+---------------
+En stand alone
+---------------
+
+Placer le script PhpWebGallery_create_v3.0.sh dans le dossier /sbin, puis le rendre exécutable
+ => $ chmod +x /bin/PhpWebGallery_create_v3.0.sh
+
+#######################
+## CONFIGURATION     ##
+#######################
+
+Les variables suivantes sont à modifier (ou pas) selon vos besoins, c'est une histoire de compromis entre la taille, le poids et l'affichage souhaité.
+
+  - Taille des photos miniatures : THUMB_L="128" et THUMB_H="96"
+  - Compression des miniatures : COMPRESS_QUALITY_THUMB="70" (0=maximum, 100=aucune)
+  - Taille des photos à afficher dans phpwebgallery : PICT_L="800" et PICT_H="600"
+  - Compression  des photos à afficher dans phpwebgallery : COMPRESS="72" (+ élevé = + de compression)
+  - Taille des photos, images tailles réelles : REAL_L="1280" et REAL_H="1024" (fixe la hauteur ou la largeur selon l'orientation)
+
+#######################
+## UTILISATION       ##
+#######################
+
+Voir Fichier PDF : PhpWebGallery_create_v3.pdf

@@ -1,0 +1,31 @@
+form.jqtransformdone label{
+  display:block;
+  float:left;
+}
+.jqTransformRadioWrapper {
+  display:block;
+  float:left;
+  margin:2px 4px -2px 4px;
+}
+.jqTransformRadio {
+  background:url(../images/radio.png) no-repeat center top;
+  vertical-align:middle;
+  height:12px;
+  width:12px;
+  display:block;
+}
+.jqTransformCheckboxWrapper{
+  display:block;
+  float:left;
+  margin:2px 4px -2px 4px;
+}
+.jqTransformCheckbox {
+  background:url(../images/checkbox.png) no-repeat center top;
+  vertical-align:middle;
+  height:12px;
+  width:12px;
+  display:block;
+}
+.jqTransformChecked { background-position:center bottom; }
+
+.jqTransformHidden { display:none; }

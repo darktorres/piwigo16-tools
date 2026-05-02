@@ -1,0 +1,7 @@
+<plugin>
+	<name>Front2Back Support</name>
+	<mode>Process</mode>
+	<NAMEverso>_verso</NAMEverso>
+	<MOVEverso>true</MOVEverso>
+	<TAGverso>alternate</TAGverso>
+</plugin>

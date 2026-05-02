@@ -1,0 +1,31 @@
+Installation:
+  1: Installation de XnView nécessaire http://xnview.com/
+  2: Copier les fichiers BuildPWGPicture.cmd et BuildPWGPicture.Params.txt dans le répertoire de votre choix
+  3: Modifier les paramétres par défault dans le fichier BuildPWGPicture.Params.txt
+    => il est nécessaire de bien préciser les 2 paramètres suivants:
+         o DirAlbum
+         o DirFTP
+       car il représente la source et la destination des images à constuire
+  4: Copier le fichier index.php dans le répertoire DirAlbum.
+     S'il existe un fichier index.php dans le répertoire DirAlbum, il sera copié dans chaque répertoire
+     Ce fichier permet de ne pas lister le contenu des répertoires.
+
+Exemple:
+Soit:
+F:.
++---Album
+¦   +---20040915
+¦   +---rub
+
+En lancant les commandes:
+BuildPWGPicture.cmd rub
+BuildPWGPicture.cmd 20040915
+
+on obtient:
+C:\DOCUMENTS AND SETTINGS\RUBEN\BUREAU\FTP
++---rub
+¦   +---pwg_high
+¦   +---thumbnail+---rub
++------20040915
+¦   +---pwg_high
+¦   +---thumbnail+---rub

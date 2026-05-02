@@ -1,0 +1,19 @@
+"Encadre image" est une application qui permet:
+  * d'ajouter sur une image au format jpeg:
+       - un nombre illimité de cadres (limité par la mémoire disponible)
+       - une signature
+  * de créer une arborescence pour PHPWebGallery
+  * de créer une arborescence libre (avec redimensionnement des images)
+
+Dans le cas de la création d'une arborescence, l'application peut:
+    * rechercher récursivement les fichiers images à partir d'un répertoire source.
+    * recréer tous les sous-répertoires du répertoire source dans le répertoire destination.
+
+Voir le site pour un mode d'emploi plus détaillé.
+
+Elle est disponible sous Linux (les Unix en général) et sous Windows (NT, 2000 et XP).
+
+Dépendances:
+compilateur C++
+wxwidgets (2.6.3)
+Magick++ (ImageMagick 6.2.9)

@@ -1,0 +1,4 @@
+File automatically created from SVN repository.
+
+URL: https://github.com/abrenoch/piwigo-kodi.git 
+Revision: 6

@@ -1,0 +1,5 @@
+repo: 284c48e983f537f42cc491e08a0ca933e1ef3a29
+node: 893db8cf93c4dd6aa72edfd24dceccd578105d81
+branch: stable
+latesttag: 0.8
+latesttagdistance: 1

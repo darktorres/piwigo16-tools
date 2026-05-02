@@ -1,0 +1,12 @@
+createPackage (0.1-1)
+
+  * Better use of results of diff command.
+  * Added list of new and "to edit" files.
+
+ -- acp <iacp@free.fr> Mon,  6 Nov 2006 17:11:12 +0100
+
+createPackage (0.1-alpha)
+
+  * First (alpha) release
+    
+ -- acp <iacp@free.fr> Wed,  1 Nov 2006 23:25:35 +0100

@@ -1,0 +1,72 @@
+/*catégories*/
+#content .thumbnailCategories {
+	padding-left:auto;
+	padding-right:auto;
+	list-style: none outside none;
+	text-align: center;
+	background-image:none;
+}
+#content .thumbnailCategories li {
+	width: auto;
+	float: none;
+	display:inline;
+	text-align:center;
+	margin-left:10px;
+	margin: 5px;
+	padding: 5px;
+	background-image:none;
+}
+#content .thumbnailCategories li:hover {
+	background-image:none;
+	background-color:transparent;
+}
+#content div.thumbnailCategory div.illustration {
+	text-align:center;
+	overflow: inherit;
+	float:none;
+	margin: 0;
+	padding: 0;
+	background-image:none;
+}
+#content div.thumbnailCategory div.description {
+	width:auto;
+	text-align:center;
+	overflow:inherit;
+	float:none;
+	overflow: auto;
+	background-image:none;
+	padding-left:0;
+	padding-right:0;
+}
+#content .thumbnailCategory div.illustration a {
+	padding-left: 0;
+	padding-right: 0;
+}
+.description img {
+	float:right;
+}
+#content div.thumbnailCategory div.description p {
+	text-align: center;
+}
+#content div.thumbnailCategory {
+	display: inline-block;
+	margin: 5px auto;
+	padding:5px;
+	vertical-align: middle;
+	text-align: center;
+	background-image:none;
+  border-color: #CCCCCC #777777 #777777 #CCCCCC;
+  border-radius: 4px 4px 4px 4px;
+  border-style: solid;
+  border-width: 2px;
+}
+#content div.thumbnailCategory:hover {
+  border-color: #777777 #CCCCCC #CCCCCC #777777;
+}
+#content div.thumbnailCategory * {
+	vertical-align: middle;
+}
+
+#content div.thumbnailCategory div.description h3 {
+	text-align:center;
+}

@@ -1,0 +1,44 @@
+createPackage
+=============
+
+This script is used to make the packaging of a extension as easy as possible.
+What you need is a "clean" installation of phpwebgallery (installed in basedir)
+and a copy of the same phpwebgallery which you modified for your extension.
+
+Let's say you want to develop an extension "foobar". You download the targeted
+version of phpwebgallery and extract it in 'basedir'. You install it, make the
+necessary configurations so that it works as you wish. Then you copy 'basedir'
+in 'modified dir'. You develop your extension in the 'modified dir'
+installation. Then, all you have to do is run createPackage.pl which will
+identify the modifications you made to the PHPWG files, see what files you
+added (and so on), and create a nice zip archive for you which you can
+immediatly upload to http://phpwebgallery.net
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+I cannot be held responsible for any damage whatsoever that might be related to
+the usage of this script.
+
+                            USE IT AT YOUR OWN RISK.
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+Version 0.1-alpha:
+------------------
+
+  + Currently only modifications you made to the PHPWG files are detected and
+    printed. The first <module name> (see Usage) is not used. All files located
+    in subdirectories tools, plugin and galleries are skipped.
+
+  + It's far from perfect, but it can be helpful even at this early stage.
+    Don't hesitate to report any problems you encouter using this form:
+    http://forum.phpwebgallery.net/misc.php?email=2684
+    Subject field should start with "createPackage: "
+
+Usage:
+------
+
+createPackage.pl <module name> <basedir> <modified dir>
+
+License:
+--------
+
+This work is distributed under the GPLv2 license. See license file for more details or http://www.gnu.org/licenses/gpl.html

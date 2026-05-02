@@ -1,0 +1,53 @@
+########################################################
+# CHANGELOG Rep2Thumb 0.5 
+# Script de création d'une galerie pour PhpWebGallery          
+#                                                      
+# Gothico (c) 2007                                 
+# gothico@free.fr   
+#
+# Contributeur :
+# Madsen C. 25/01/2006                                     
+########################################################
+
+
+20/06/2007 : v0.5
+- Ajout de la fonctionnalité de copyright intégré dans les photos.
+- Optimisation du code.
+
+Evolution futur souhaité :
+- Gestion d'une arborencense complète.
+
+Possibilités d'évolutions futurs :
+- Gestion des videos (comme nous la présenté psychomad avec les .mov).
+
+07/02/2006 : v0.4
+- Gestion des photos de haute qualité en option.
+- Ajout d'un état d'avancement sommaire des traitements.
+
+Possibilités d'évolutions futurs :
+- Gestion des videos (comme nous la présenté psychomad avec les .mov).
+
+
+04/02/2006 : révision v0.31
+- Optimisation de la taille des miniatures.
+
+03/02/2006 : v0.3
+- Gestion des extensions ajoutées de nouveau sans problème de casse.
+- Optimisation du code.
+- Gestion des entrées utilisateurs en paramètre du script ou non.
+- Gestion de la récursivité du répertoire source.
+- Suppressions des caractères spéciaux pour le bon fonctionnement de la synchronisation PWG.
+
+
+18/01/2006 : v0.2
+- Gestion des extensions supprimées = gestion des JPG uniquement, mais sans problème de casse.
+- Correction des droits des photos pour l'affichage au naviguateur.
+
+17/01/2006 : v0.1
+Version de base.
+
+
+Une question, une correction, une amélioration, contactez moi par mail ou par le biais du forum PWG.
+http://forum.phpwebgallery.net/viewtopic.php?id=5522
+
+Enjoy ;o)

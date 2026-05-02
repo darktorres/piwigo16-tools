@@ -1,0 +1,5 @@
+<plugin>
+	<name>Charlie's Content</name>
+	<mode>ProcessHigh</mode>
+	<video_time>rand</video_time>
+</plugin>

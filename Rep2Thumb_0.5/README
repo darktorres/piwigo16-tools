@@ -1,0 +1,60 @@
+########################################################
+# README Rep2Thumb 0.5
+# Script de création d'une galerie pour PhpWebGallery         
+#                                                      
+# Gothico (c) 2007                                  
+# gothico@free.fr
+#
+# Contributeur :
+# Madsen C. 25/01/2006                      
+########################################################
+
+
+Les différentes manière d'utiliser ce script :
+
+1/ Lancer le script sans paramètre : sh Rep2Thumb.sh
+Cette solution est la plus simple, car tous les paramètres et options vous seront automatique demandés et expliqués.
+Il est toutefois vivement conseillé de renseigner au moins le premier paramètre, à savoir, le répertoire de vos photos à ajouter (cf. 2/).
+
+2/ Lancer le script avec simplement le repertoire des photos à ajouter : sh Rep2Thumb.sh /var/data/Photos/2005/Noel
+Cette solution est la plus pratique, car le repertoire des photos a ajouter étant déjà renseigné,
+seul quelques paramètres et options vous seront demandés et expliqués.
+
+3/ Lancer le script avec tous les paramètres : sh Rep2Thumb.sh /var/data/Photos/2005/Noel Noel2005 1 o
+Cette solution est la plus rapide, mais cela vous impose de bien connaitre les paramètres (décrit ci-dessous). 
+
+
+Les paramètres :
+	- Paramètre 1 = repertoire des photos :
+Entrez ici le chemin complet à partir du script ou de la racine en commençant par '/'.
+	
+	- Paramètre 2 = nom de la galerie :
+Choisissez ici le nom de votre galerie.
+Pour l'ajouter en tant que sous-catégorie, procédez comme suit : 'Galerie_exitante/Nouvelle_sous_categorie'.
+Entrez le nom de la galerie sans '/' à la fin.
+
+	- Paramètre 3 = nombre de récursivité de lecture du répertoire photos source :
+Si vous souhaitez un traitement récursif de votre répertoire source donnez un chiffre de profondeur maximale entre 2 et 5, sinon entrez 1.
+ATTENTION : toutes les images trouvées seront placées dans la même galerie sans arborescence!
+(pour conserver une arborescence, faites le en plusieurs fois)
+
+	- Paramètre 4 = gestion des photos hautes défénitions : 
+Choisissez ici si vou souhaitez la copie des photos originales hautes définitions (o/n).
+
+
+Fonctionnement :
+
+1/ Le script fait une copie de toutes ces photos dans le répertoire de PhpWebGallery configuré.
+2/ Le script copie les photos en hautes définitions si demandé.
+3/ Le script modifie la taille des photos de la WebGallery pour un affichage rapide et clair.
+4/ Le script crée les miniatures dans le répertoire configuré.
+5/ Le script peut également intégrer un copyright à vos photos.
+
+NB1 : le script ne modifie en AUCUN CAS le repertoire des photos originales.
+NB2 : le script est intéractif en cas de problème ou d'oubli de paramètre.
+
+
+Une question, une correction, une amélioration, contactez moi par mail ou par le biais du forum PWG.
+http://forum.phpwebgallery.net/viewtopic.php?id=5522
+
+Enjoy ;o)

@@ -1,0 +1,11 @@
+<plugin>
+	<name>Create Custom Thumbs</name>
+	<mode>Process</mode>
+	<DIMthumbnailV>120</DIMthumbnailV>
+	<FRAMEparams>
+		<color1>c8c8c8</color1>
+		<size1>1</size1>
+		<color2>0a0a0a</color2>
+		<size2>4</size2>
+	</FRAMEparams>
+</plugin>

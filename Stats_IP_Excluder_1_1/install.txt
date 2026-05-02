@@ -1,0 +1,137 @@
+############################################################## 
+## MOD Title: Mod Stats IP Excluder
+## MOD Autheur: Eric < http://www.infernoweb.net > Auteur original du mod
+##
+## MOD Description: - Ce MOD vous permet d'exclure une IP ou une plage d'IP dans l'affichage de l'historique.
+##		                Il n'empêche pas l'enregistrement des hits dans la base de donnée ni ne les supprime.
+##
+##                  - This MOD excludes an single or a range of IP from the history display page.
+##                      It don't block the database records and don't delete them from the database.
+##
+## MOD Version: 1.1
+## 
+## Installation Level: Easy
+## Installation Time: 5 Minutes 
+## Files To Edit:
+##    admin/stats.php
+##    include/config_local.inc.php
+##
+## Included Files:
+##                  NONE
+############################################################## 
+## Author Notes: 
+##    ### Francais ###
+##    
+##    UTILISATION DU MOD :
+##
+##    Ce MOD a été créé pour que l'affichage des statistiques ne soit plus pollué par les bots
+##    des moteurs de recherche.
+##    Une nouvelle variable dans le fichier config_local.inc.php permet de cibler l'exclusion
+##    sur une IP simple, sur une plage en utilisant le caractère joker % ou une sélection de plusieurs
+##    IP ou plages d'IP. Toutes les possibilités de combinaison sont possibles !
+##    Par exemple, les bots de Yahoo sont tous sur plage d'IP 74.6.xxx.xxx et une IP seule nous gène.
+##    On initiera la variable ainsi :
+##
+##            $conf['Ip_Exclude'] = array('76.6.%','74.6.25.2');
+##
+##        Pour ne plus faire d'exclusion, laissez l'array vide : $conf['Ip_Exclude'] = array();
+##
+##    ### English ###
+##
+##    MOD USAGE :
+##
+##    This MOD has been created so that the statistics display will not be polluted anymore by
+##    the search engines bots.
+##    A new variable in the config_local.inc.php file permits to target the exclusion on a simple IP,
+##    on a range by using the % generic character or a selection of single IP's and ranges. All combinations
+##    are available !
+##    For example, the Yahoo bots are all on IP range 74.6.xxx.xxx and a single IP is disturbing you.
+##    You should initiate the variable like :
+##
+##            $conf['Ip_Exclude'] = array('76.6.%','74.6.25.2');
+##
+##         For stop the exclusion, leave the variable empty : $conf['Ip_Exclude'] = array();
+##
+############################################################## 
+## MOD History: 
+##
+##   2007-03-05 - Version 1.1
+##      - Mise en place d'entrées multiples / Multiple entry enhancement
+##
+##   2007-03-04 - Version 1
+##      - Version initiale / Initial Release
+##
+############################################################## 
+## UPGRADE : 
+##
+## Pour mettre à jour de la V1.0 à la V1.1, il suffit de remplacer l'ancien code du MOD par le nouveau.
+##
+## To upgrade from V1.0 to 1.1, just remplace ancient MOD code by the new one.
+##
+##############################################################
+##
+## Forum PWG Extensions : http://forum.phpwebgallery.net/viewtopic.php?id=10182
+##
+############################################################## 
+## Before Adding This MOD To Your PWG, You Should Back Up All Files Related To This MOD 
+############################################################## 
+# 
+#-----[ OPEN ]------------------------------------------ 
+#
+
+admin/stats.php
+
+# 
+#-----[ FIND ]------------------------------------------ 
+#
+
+// Set WHERE clause
+$where = ' WHERE DATE_FORMAT(date,\'%Y-%m-%d\') = \''.$current_year."-".$current_month."-".$current_day.'\'';
+
+# 
+#-----[ AFTER ADD ]------------------------------------------ 
+#
+
+// ---------------------------------
+// * BEGIN MOD - Stats IP Excluder *
+// ---------------------------------
+if (count($conf['Ip_Exclude']) > 0)
+{
+  foreach ($conf['Ip_Exclude'] as $ip)
+  {
+    array($ip);
+	$where .= ' AND IP NOT LIKE '. '"'.$ip.'"';
+  }
+}
+// -------------------------------
+// * END MOD - Stats IP Excluder *
+// -------------------------------
+
+# 
+#-----[ OPEN ]------------------------------------------ 
+#
+
+include/config_local.inc.php
+# 
+#-----[ FIND ]------------------------------------------ 
+#
+
+?>
+
+# 
+#-----[ AFTER ADD ]------------------------------------------ 
+#
+
+// +-----------------------------------------------------------------------+
+// |                     Stats IP Excluder                                 |
+// +-----------------------------------------------------------------------+
+
+// Ip_Exclude : Excluded IP range in Stats view only ! No deletion in database records.
+// Leave array empty to desactivate IP Exclusion
+// Usage example :
+// $conf['Ip_Exclude'] = array('76.6.%','74.6.25.2');
+$conf['Ip_Exclude'] = array();
+
+#-----[ SAVE/CLOSE ALL FILES ]------------------------------------------ 
+# 
+# EoM

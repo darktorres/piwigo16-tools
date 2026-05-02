@@ -1,0 +1,6 @@
+L'archive au format .exe se trouve à l'adresse ci-dessous:
+http://www.julien-moreau.fr/fichiers/extras_old_time/BATCH_OPTIMISATEUR_installation.exe
+
+
+Le suivi de bugs/problèmes/améliorations/remerciements se trouve à l'adresse ci-dessous:
+http://fr.piwigo.org/forum/viewtopic.php?id=10302

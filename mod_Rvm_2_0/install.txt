@@ -1,0 +1,831 @@
+###########################################################################################################
+## MOD Title: Mod RVM
+## MOD Autheur: Eric < http://www.infernoweb.net > Auteur original du mod RVM
+## MOD Description: - Ce MOD vous permet d'écrire et sauvegarder un texte pour des emails de validation
+##                    d'enregistrement qui seront envoyés par l'interface de gestion des utilisateurs, et
+##                    ce en plusieurs langues.
+##                  - This MOD allowes to edit and save register validation emails text that can be sent to
+##                    registered users in the users management page in their choosen language.
+##
+## MOD Version: 2
+## 
+## Installation Level: Advanced
+## Installation Time: 45 Minutes 
+## Files To Edit:
+##    admin.php
+##    admin/user_list.php
+##    admin/include/functions.php
+##    include/constants.php
+##    include/config_local.inc.php
+##    language/en_UK.iso-8859-1/common.lang.php
+##    language/en_UK.iso-8859-1/admin.lang.php
+##    language/fr_FR.iso-8859-1/common.lang.php
+##    language/fr_FR.iso-8859-1/admin.lang.php
+##    template/yoga/admin.tpl
+##    template/yoga/default-colors.css
+##    template/yoga/default-layout.css
+##    template/yoga/admin/user_list.tpl
+##    template/yoga-dark/admin.tpl
+##    template/yoga-dark/default-colors.css
+##    template/yoga-dark/default-layout.css
+##    template/yoga-dark/admin/user_list.tpl
+##
+## Included Files:
+##    rvm.php
+##    template/yoga/rvm.tpl
+##    template/yoga/theme/traduire.png
+##    template/yoga-dark/rvm.tpl
+##    template/yoga-dark/theme/traduire.png
+##                  
+########################################################################################################### 
+## Author Notes: 
+##    ### Francais ###
+##    
+##    Ce MOD ajoute un menu "Mod RVM" dans la liste des menus de l'admin
+##    ainsi qu'une option d'envoie de mail dans l'interface de gestion des
+##    utilisateurs.
+##    Les administrateurs peuvent ainsi rédiger le texte de leur choix pour
+##    leur mail de validation d'enregistrement et le traduire selon les langues
+##    installée. 
+##    Les utlisateurs notifiés recevront le mail dans la langue qu'ils auront choisi
+##    dans leur profil.
+##
+##    NOTE IMPORTANTE : Une formule de politesse est automatiquement générée sans intervention de l'admin.
+##                      Elle sera de la forme "Bonjour, [Pseudo de l'utilisateur]" et non modifiable.
+##
+## Author Notes: 
+##    ### English ###
+##    
+##    This MOD adds a "Mod RVM" menu in Administrator management page and a
+##    new option in user management page that allows the send of emails
+##    for registration validation to the selected users.
+##    The Administrators can enter the email text in the new management page and
+##    translate it in the languages available on the galeries.
+##    The selected users will receive the validation email in the language they
+##    have chosen in their profile settings.
+##
+##    IMPORTANT NOTE : A complimentary close is automatically generated without intervention of the admin.
+##                     It will be like "Hello, [ Nickname of the user ]" and is unremovable.
+##
+###########################################################################################################
+## MOD History: 
+## 
+##   2006-03-25 - Version 1.0
+##      - Initial Release
+##
+##   2006-03-26  Version 1.1
+##    * Personalization of messages (using common.lang.php file) with 4 paragraphs and a signature
+## 
+##   2006-04-10 - Version 1.1.1
+##    * Changing the Admin email by the name of Admin in the email "From" field
+##
+##   2006-04-15 - Version 2.0
+##    * Email text managed in the Admin panel (new menu)
+##    * Email text is inserted in MySql Database
+##    * Translation of messages is more easy (based on News MOD)
+##   
+###########################################################################################################
+## Special thanks - Remerciements : 
+##
+## - Dpdev and cestludovic for their great work on News MOD. RVM MOD is based on their job.
+##
+## - Flipflip for his support
+##
+## - All the PhpWebGallery Team ! Great job, great support, great guys. Long live to PWG project !
+##   
+###########################################################################################################
+##                                        IMPORTANT                                                      ##
+##                                        *********                                                      ##
+## Avant d'appliquer ce MOD à votre PWG, effectuez une sauvegarde de tous les fichiers relatifs à ce MOD ##
+## ainsi qu'une sauvegarde de votre base de données MySql.                                               ##
+##                                                                                                       ##
+## Before adding this MOD to your PWG, you should back up all files related to this MOD and back up your ##
+## MySql database.                                                                                       ##
+###########################################################################################################
+# 
+#-----[ SQL ]------------------------------------------ 
+#
+-- 
+-- Structure de la table `phpwebgallery_rvm`
+-- 
+
+CREATE TABLE `phpwebgallery_rvm` (
+  `id` smallint(5) unsigned NOT NULL auto_increment,
+  `date` datetime NOT NULL default '0000-00-00 00:00:00',
+  PRIMARY KEY  (`id`)
+);
+
+-- --------------------------------------------------------
+
+-- 
+-- Structure de la table `phpwebgallery_rvm_translation`
+-- 
+
+CREATE TABLE `phpwebgallery_rvm_translation` (
+  `id` smallint(6) unsigned NOT NULL auto_increment,
+  `rvm_id` smallint(5) unsigned NOT NULL default '0',
+  `language` varchar(50) collate latin1_general_ci NOT NULL default 'en_UK.iso-8859-1',
+  `subject` varchar(75) collate latin1_general_ci default NULL,
+  `content` longtext collate latin1_general_ci,
+  PRIMARY KEY  (`id`)
+);
+
+-- --------------------------------------------------------
+
+-- 
+-- Insertion des données
+-- 
+
+INSERT INTO `phpwebgallery_rvm` ( `id` , `date` ) VALUES ('1', NOW());
+
+INSERT INTO `phpwebgallery_rvm_translation` ( `rvm_id` , `language` , `subject` , `content` ) 
+VALUES ('1', 'en_UK.iso-8859-1', 'PWG RVM system installed', 'Congratulation ! The RVM system for PWG has been installed! Modify this text by your own text that will be send in Registration Validation Mail and check the different translations. WARNING ! It should exist one batch of translations. The option of addition should be used only in the case of the accidental suppression of the original message and all its translations.');
+
+INSERT INTO `phpwebgallery_rvm_translation` ( `rvm_id` , `language` , `subject` , `content` ) 
+VALUES ('1', 'fr_FR.iso-8859-1', 'Système de VIM PWG installé', 'Félicitation ! Le système de RVM pour PWG a été installé! Modifiez ce texte par le texte que vous souhaitez voir apparaitre dans les mails  de validation des inscriptions et effectuez les diverses traductions. ATTENTION ! Il ne doit exister que 1 seul lot de traductions. Ajout ne doit être utilisée que dans le cas de la suppression accidentelle du message original et de toutes ses traductions.');
+
+# 
+#-----[ SQL FIN]------------------------------------------
+
+############################################################## 
+# 
+#-----[ OPEN ]------------------------------------------ 
+#
+
+admin.php
+
+# 
+#-----[ FIND ]------------------------------------------ 
+#
+
+    'U_GROUPS'=>add_session_id($link_start.'group_list' ),
+
+# 
+#-----[ AFTER, ADD ]------------------------------------------ 
+#
+
+	// BEGIN RVM MOD
+	'L_RVM'=>$lang['RVM'],
+	'U_RVM'=>add_session_id($link_start.'rvm' ),
+	// END RVM MOD
+
+# 
+#-----[ FIND ]------------------------------------------ 
+#
+
+include(PHPWG_ROOT_PATH.'admin/'.$page['page'].'.php');
+
+# 
+#-----[ AFTER, ADD ]------------------------------------------ 
+#
+
+// BEGIN RVM MOD
+	if ($_GET['page']=='rvm') include ( PHPWG_ROOT_PATH.'rvm.php');
+// END RVM MOD
+
+############################################################## 
+# 
+#-----[ OPEN ]------------------------------------------ 
+#
+
+admin/user_list.php
+
+# 
+#-----[ FIND ]------------------------------------------ 
+#
+
+// +-----------------------------------------------------------------------+
+// |                            selected users                             |
+// +-----------------------------------------------------------------------+
+
+if (isset($_POST['delete']) or isset($_POST['pref_submit']))
+
+# 
+#-----[ REPLACE ]------------------------------------------ 
+#
+
+// +-----------------------------------------------------------------------+
+// |                            selected users                             |
+// +-----------------------------------------------------------------------+
+
+if (isset($_POST['delete']) or isset($_POST['mail']) or isset($_POST['pref_submit']))
+
+# 
+#-----[ FIND ]------------------------------------------ 
+#
+
+// +-----------------------------------------------------------------------+
+// |                       preferences form submission                     |
+// +-----------------------------------------------------------------------+
+
+# 
+#-----[ BEFORE, ADD ]------------------------------------------ 
+#
+
+//*******************************
+// Begin Mod validation par Mail*
+//*******************************
+if (isset($_POST['mail']) and count($collection) > 0)
+{
+  if (in_array($conf['webmaster_id'], $collection))
+  {
+    array_push($page['errors'], l10n('Webmaster cannot be notified'));
+  }
+  else
+  {
+  if (isset($_POST['confirm_mail']) and 1 == $_POST['confirm_mail'])
+  {
+    foreach ($collection as $user_id)
+    {
+      mail_user($user_id);
+    }
+    array_push(
+      $page['infos'],
+      sprintf(
+         l10n('%d users mailed'),
+         count($collection)
+         )
+        );
+  }
+  else
+    {
+    array_push($page['errors'], l10n('You need to confirm mailing'));
+    }
+  }
+}
+//*****************************
+// End Mod validation par Mail*
+//*****************************
+
+############################################################## 
+# 
+#-----[ OPEN ]------------------------------------------ 
+#
+
+admin/include/functions.php
+
+# 
+#-----[ FIND ]------------------------------------------ 
+#
+
+  // destruction of the user
+  $query = '
+DELETE FROM '.USERS_TABLE.'
+  WHERE '.$conf['user_fields']['id'].' = '.$user_id.'
+;';
+  pwg_query($query);
+}
+
+# 
+#-----[ AFTER, ADD ]------------------------------------------ 
+#
+
+//*******************************
+//        Begin Mod RVM         *
+//*******************************
+function mail_user($user_id)
+{
+  global $conf;
+  
+  $query1 = '
+	SELECT '.$conf['user_fields']['email'].'
+  	FROM '.USERS_TABLE.'
+  	WHERE '.$conf['user_fields']['id'].' = '.$conf['webmaster_id'].'
+	;';
+  list($mail_webmaster) = mysql_fetch_array(pwg_query($query1));
+  
+  $headers = 'From: '.$conf['Webmaster_Name'].'<'.$mail_webmaster.'>'."\n";
+  $headers.= 'Reply-To: '.$mail_webmaster."\n";
+  $headers.= 'X-Mailer: PhpWebGallery, PHP ';
+
+// Query for users parameters joined with email parameters
+  $query = 'SELECT ut.username,ut.mail_address,uit.language,rtt.subject,rtt.content';
+  $query.= ' FROM '.USERS_TABLE.' as ut';
+  $query.= ', '.USER_INFOS_TABLE.' as uit';
+  $query.= ', '.RVM_TRANSLATION_TABLE.' as rtt';
+  $query.= ' WHERE ut.id='.$user_id;
+  $query.= ' AND ut.id = uit.user_id';
+  $query.= ' AND rtt.language = uit.language';
+  $query.= ';';
+  $result = pwg_query( $query );
+  
+  while ( $row = mysql_fetch_array( $result ) )
+  {
+    $to = $row['mail_address'];
+    include( PHPWG_ROOT_PATH.'language/'.$row['language'].'/admin.lang.php' );
+	$subject = $row['subject'];
+	$content = $lang['Mail_hello'].$row['username']."\n\n";
+	$content.= $row['content'];
+    $content = wordwrap( $content, 72 );
+    @mail( $to, $subject, $content, $headers );
+  }
+}
+//*****************************
+//        End Mod RVM         *
+//*****************************
+
+############################################################## 
+# 
+#-----[ OPEN ]------------------------------------------ 
+#
+
+include/constants.php
+
+# 
+#-----[ FIND ]------------------------------------------ 
+# 
+
+?>
+
+# 
+#-----[ BEFORE, ADD ]------------------------------------------ 
+#
+
+// BEGIN RVM MOD
+define('RVM_TABLE', $prefixeTable.'rvm');
+define('RVM_TRANSLATION_TABLE', $prefixeTable.'rvm_translation');
+// END RVM MOD
+
+############################################################## 
+# 
+#-----[ OPEN ]------------------------------------------ 
+#
+
+include/config_local.inc.php
+## NOTE : Dans le code ci-dessous, vous pouvez changer la valeur par défaut
+## du nom du webmaster qui sera affiché dans le champ "from" des emails.
+##
+## NOTE : In the code below, you can change the default value of Webmaster name
+## that will be displayed in emails "From" field.
+# 
+#-----[ FIND ]------------------------------------------ 
+#
+
+?>
+
+# 
+#-----[ BEFORE, ADD ]------------------------------------------ 
+#
+
+// +-----------------------------------------------------------------------+
+// |                            Mod RVM                                    |
+// +-----------------------------------------------------------------------+
+
+// Configuration du nom du webmaster qui sera affiché lors de l'envoi des mails
+// de confirmation
+$conf['Webmaster_Name'] = 'The Webmaster';
+// END RVM MOD
+
+############################################################## 
+# 
+#-----[ OPEN ]------------------------------------------ 
+#
+
+language/en_UK.iso-8859-1/common.lang.php
+(Translate this in any language you have installed in PWG and add this part to in your
+language/[Installed language]/common.lang.php)
+
+# 
+#-----[ FIND ]------------------------------------------ 
+#
+
+?>
+
+# 
+#-----[ BEFORE, ADD ]------------------------------------------ 
+#
+
+// BEGIN RVM MOD
+$lang['RVM'] = 'Mod RVM';
+$lang['title_rvm'] = 'Mod RVM';
+$lang['subject_rvm'] = 'Subject';
+$lang['hint_rvm'] = 'See RVM';
+$lang['no_rvm_translation'] = 'There is no translation for this email in your language';
+$lang['modify'] = 'Modify';
+$lang['modify_translation'] = 'Modify translation';
+$lang['translate'] = 'Translate';
+$lang['delete_translation'] = 'Delete translation';
+$lang['delete_rvm'] = 'Delete this email';
+$lang['delete_rvm_hint'] = 'Delete';
+$lang['post_translation'] = 'Validate a translation';
+$lang['post_rvm'] = 'Add an email text - ONLY IF THE LIST ABOVE IS ALL EMPTY !';
+$lang['post_rvm_more'] = 'Add a new text ONLY if no other is stored in database.';
+$lang['rvm_added'] = 'Email added successfully';
+$lang['rvm_deleted'] = 'Email deleted successfully';
+$lang['translation_added'] = 'Translation recorded successfully';
+$lang['translation_deleted'] = 'Translation deleted';
+$lang['translation_altered'] = 'Translation modified';
+$lang['subject'] = 'Subject';
+$lang['langue'] = 'Language';
+$lang['rvm_description'] = 'Content';
+$lang['gestion'] = 'Management';
+$lang['back_rvm_hint'] = 'Back';
+// END RVM MOD
+
+############################################################## 
+# 
+#-----[ OPEN ]------------------------------------------ 
+#
+
+language/en_UK.iso-8859-1/admin.lang.php
+
+# 
+#-----[ FIND ]------------------------------------------ 
+#
+
+?>
+
+# 
+#-----[ BEFORE, ADD ]------------------------------------------ 
+#
+
+// BEGIN RVM MOD
+$lang['Mail_hello'] = "Hello ";
+$lang['Webmaster cannot be notified'] = 'Webmaster cannot be notified';
+$lang['Mail'] = 'Validated registration notification by email';
+$lang['Mail selected users'] = 'Send validation emails';
+$lang['%d users mailed'] = '%d users notified';
+$lang['You need to confirm mailing'] = 'You have to confirm the mail notification';
+// END RVM MOD
+
+############################################################## 
+# 
+#-----[ OPEN ]------------------------------------------ 
+#
+
+language/fr_FR.iso-8859-1/common.lang.php
+(Après traduction des termes francais dans la langue de votre choix installée dans PWG, à appliquer
+également dans vos fichiers language/[Langues installées]/common.lang.php)
+
+# 
+#-----[ FIND ]------------------------------------------ 
+#
+
+?>
+
+# 
+#-----[ BEFORE, ADD ]------------------------------------------ 
+#
+
+// BEGIN RVM MOD
+$lang['RVM'] = 'Mod RVM';
+$lang['title_rvm'] = 'Mod RVM';
+$lang['subject_rvm'] = 'Sujet';
+$lang['hint_rvm'] = 'Voir les RVM';
+$lang['no_rvm_translation'] = 'Il n\'y a pas de traduction de ce RVM dans votre langue';
+$lang['modify'] = 'Modifier';
+$lang['modify_translation'] = 'Modifier la traduction';
+$lang['translate'] = 'Traduire';
+$lang['delete_translation'] = 'Supprimer la traduction';
+$lang['delete_rvm'] = 'Supprimer ce mail';
+$lang['delete_rvm_hint'] = 'Supprimer';
+$lang['post_translation'] = 'Valider une traduction';
+$lang['post_rvm'] = 'Ajouter un texte de mail - UNIQUEMENT SI LA LISTE CI-DESSUS EST ENTIEREMENT VIDE !';
+$lang['post_rvm_more'] = 'N\'ajoutez un nouveau texte QUE s\'il n\'y en a plus de stockés en base de données.';
+$lang['rvm_added'] = 'Votre mail a été enregistré';
+$lang['rvm_deleted'] = 'Le mail a été supprimé';
+$lang['translation_added'] = 'La traduction a été enregistrée';
+$lang['translation_deleted'] = 'La traduction a été supprimée';
+$lang['translation_altered'] = 'La traduction a été modifiée';
+$lang['subject'] = 'Sujet';
+$lang['langue'] = 'Langue';
+$lang['rvm_description'] = 'Contenu';
+$lang['gestion'] = 'Gestion';
+$lang['back_rvm_hint'] = 'Retour';
+// END RVM MOD
+
+############################################################## 
+# 
+#-----[ OPEN ]------------------------------------------ 
+#
+
+language/fr_FR.iso-8859-1/admin.lang.php
+
+# 
+#-----[ FIND ]------------------------------------------ 
+#
+
+?>
+
+# 
+#-----[ BEFORE, ADD ]------------------------------------------ 
+#
+
+// BEGIN RVM MOD
+$lang['Mail_hello'] = "Bonjour ";
+$lang['Webmaster cannot be notified'] = 'Le webmestre ne peut pas être notifié';
+$lang['Mail'] = 'Notification de validation d\'enregistrement par mail';
+$lang['Mail selected users'] = 'Envoi des mails de confirmation';
+$lang['%d users mailed'] = '%d utilisateurs notifiés';
+$lang['You need to confirm mailing'] = 'Vous devez confirmer la notification par mail';
+// END RVM MOD
+
+##############################################################
+##############################################################
+# 							     #
+#-----------[ TO DO IN ALL TEMPLATES : START ]---------------#
+#  							     #
+##############################################################
+##############################################################
+
+############################################################## 
+# 
+#-----[ OPEN ]------------------------------------------ 
+#
+
+template/default/admin.tpl
+
+# 
+#-----[ FIND ]------------------------------------------ 
+#
+
+<dt>{lang:identification}</dt>
+    <dd>
+      <ul>
+	<li><a href="{U_USERS}">{lang:users}</a></li>
+	<li><a href="{U_GROUPS}">{lang:groups}</a></li>
+      </ul>
+    </dd>
+# 
+#-----[ AFTER, ADD ]------------------------------------------ 
+#    
+<dt>{lang:RVM}</dt>
+    <dd>
+      <ul>
+      <li><a href="{U_RVM}">{lang:gestion}</a></li>
+      </ul>
+    </dd>
+
+############################################################## 
+# 
+#-----[ OPEN ]------------------------------------------ 
+#
+
+template/default/default-layout.css
+
+# 
+#-----[ FIND ]------------------------------------------ 
+#
+
+form#add_virtual p { text-align: left; }
+
+# 
+#-----[ BEFORE, ADD ]------------------------------------------ 
+#
+
+/** BEGIN RVM MOD **/
+.tableRvm {
+  border: 1px solid black; 
+  margin: 1em auto;
+  padding: 0;
+}
+
+.tableRvm TD, .tableRvm TH {
+  padding: 0 1em;
+}
+/** END RVM MOD **/
+
+############################################################## 
+# 
+#-----[ OPEN ]------------------------------------------ 
+#
+
+template/default/admin/user_list.tpl
+
+# 
+#-----[ FIND ]------------------------------------------ 
+#
+
+<!-- delete the selected users ? -->
+<fieldset>
+  <legend>{lang:Deletions}</legend>
+  <label><input type="checkbox" name="confirm_deletion" value="1" /> {lang:confirm}</label>
+  <input type="submit" value="{lang:Delete selected users}" name="delete" />
+</fieldset>
+
+# 
+#-----[ AFTER, ADD ]------------------------------------------ 
+#
+
+<!-- MOD RVM BEGIN -->
+<fieldset>
+  <legend>{lang:Mail}</legend>
+  <label><input type="checkbox" name="confirm_mail" value="1" /> {lang:confirm}</label>
+  <input type="submit" value="{lang:Mail selected users}" name="mail" />
+</fieldset>
+<!-- MOD RVM END -->
+
+##############################################################
+##############################################################
+# 							     #
+#-----------[ TO DO IN ALL TEMPLATES : END ]-----------------#
+#  							     #
+##############################################################
+##############################################################
+
+
+##############################################################
+# 							     #
+#-----[ OPEN - TEMPLATE YOGA : START       ]-----------------#
+#  							     #
+##############################################################
+
+template/yoga/default-color.css
+
+# 
+#-----[ FIND ]------------------------------------------ 
+#
+
+FIELDSET {
+  border: 1px solid gray;
+}
+
+# 
+#-----[ AFTER, ADD ]------------------------------------------ 
+#
+/**
+ * BEGIN RVM MOD
+ */
+ .tablervm
+{  
+  border-collapse:collapse;
+}
+
+.rvmThrow
+{  
+  height:20px;
+  border-collapse:collapse;
+}
+
+.rvmSubject
+{
+	color:#006A8F;
+	font-weight:bold;
+	text-align:left;
+	padding-left:5px;
+	border-top: 1px solid #d3d3d3;
+	border-bottom: 1px solid #d3d3d3;
+	border-collapse:collapse;
+}
+
+.rvmInfo
+{
+  text-align:right;
+  border-top: 1px solid #d3d3d3;
+  border-bottom: 1px solid #d3d3d3; 
+  border-collapse:collapse;
+}
+
+.rvmDate
+{
+  font-size:10px;
+  text-align:right;
+  padding: 5px;
+}
+
+.rvmLanguage 
+{
+	font-weight:bold;
+	color:#696969;
+}
+
+.rvmContent
+{
+  text-align:left;
+  padding: 10px;
+}
+
+.rvmNoTranslation
+{
+  font-style:italic;
+  color:#EEEEEE;
+}
+
+.rvmMenu
+{
+  text-align:center;
+  color:#EEEEEE;
+}
+
+.RvmtranslationMenu
+{
+  padding-right:5px;
+  padding-bottom:5px;
+  text-align:right;
+  color:#696969;
+}
+
+.rvmMenu a, .RvmtranslationMenu a {color: white}
+
+/* END RVM MOD */
+
+##############################################################
+# 							     #
+#-----[ OPEN - TEMPLATE YOGA : END         ]-----------------#
+#  							     #
+##############################################################
+
+##############################################################
+# 							     #
+#-----[ OPEN - TEMPLATE YOGA-DARK : START  ]-----------------#
+#  							     #
+##############################################################
+
+template/yoga-dark/default-color.css
+
+# 
+#-----[ FIND ]------------------------------------------ 
+#
+
+FIELDSET {
+  border: 1px solid gray;
+}
+
+# 
+#-----[ AFTER, ADD ]------------------------------------------ 
+#
+/**
+ * BEGIN RVM MOD
+ */
+ .tablervm
+{  
+  border-collapse:collapse;
+}
+
+.rvmThrow
+{  
+  height:20px;
+  border-collapse:collapse;
+}
+
+.rvmSubject 
+{
+	color: white;
+	font-weight: bold;
+	text-align: left;
+	padding-left: 5px;
+	border-top: 1px solid #d3d3d3;
+	border-bottom: 1px solid #d3d3d3;
+	border-collapse: collapse
+}
+
+.rvmInfo
+{
+  text-align:right;
+  border-top: 1px solid #d3d3d3;
+  border-bottom: 1px solid #d3d3d3; 
+  border-collapse:collapse;
+}
+
+.rvmDate
+{
+  font-size:10px;
+  text-align:right;
+  padding: 5px;
+}
+
+.rvmLanguage
+{
+  font-weight:bold;
+  color:#fff48e;
+}
+
+.rvmContent
+{
+  text-align:left;
+  padding: 10px;
+}
+
+.rvmNoTranslation
+{
+  font-style:italic;
+  color:#EEEEEE;
+}
+
+.rvmMenu
+{
+  text-align:center;
+  color:#EEEEEE;
+}
+
+.RvmtranslationMenu
+{
+  padding-right:5px;
+  padding-bottom:5px;
+  text-align:right;
+  color:#696969;
+}
+
+.rvmMenu a, .RvmtranslationMenu a {color: white}
+
+/* END RVM MOD */
+
+##############################################################
+# 							     #
+#-----[ OPEN - TEMPLATE YOGA-DARK : END    ]-----------------#
+#  							     #
+##############################################################
+
+#-----[ SAVE/CLOSE ALL FILES ]------------------------------------------ 
+# 
+# EoM
