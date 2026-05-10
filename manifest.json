@@ -15,7 +15,10 @@
       "extension_description": "Add file index.php on all sub-directories of local galleries pictures.\r\n\r\nIt's file include/index.php which is copied on each directory.",
       "revision_description": "Bug \"Omitted directories\" fixed on this version\r\n\r\nInstallation:\r\nCopy file add_index.php on pwg/admin directory\r\n\r\nExecute add_index like this:\r\nhttp://www.site/pwg/admin.php?page=add_index\r\n\r\nTo overwrite old files:\r\nhttp://www.site/pwg/admin.php?page=add_index&overwrite\r\n\r\nThis version improves message display.",
       "file_url": "https://piwigo.org/ext/upload/extension-55/revision-96/add_index_1.0.2.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=96"
+      "download_url": "https://piwigo.org/ext/download.php?rid=96",
+      "piwigo_compat": [
+        "1.6"
+      ]
     },
     "albumSync.sh": {
       "filename": "albumSync.sh.zip",
@@ -28,7 +31,10 @@
       "extension_description": "'AlbumSync' is a shell script that automates the sending of a photo directory (album) to the Piwigo server.\r\n\r\nProvide a directory as a parameter then:\r\nIt resizes the photos (thumbnails, medium, High Definition), and sends packages via ssh or locally to the Piwigo server.\r\nPortrait and landscape orientation is preserved.\r\nIt does not change the photo directory.\r\nThe name of the directory becomes the name of the album.\r\n'AlbumSync' works with names having special characters, accents, spaces, etc.\r\n\r\nNo need to worry about anything. :-)\r\n\r\nFeel free to try it!",
       "revision_description": "Changelog:\r\n# v0.4\r\n# + Choice of transferring files locally or through ssh (thank you Maximus)\r\n# + Takes into account the orientation of the photo (thank you Maximus) but it did not seem to work (?)\r\n+ # Add log file in the directory (./user/.albumsSync/details.log) with logrotate\r\n# + Inclusion of names and photos with characters support ([a-z0-9_-.])\r\n# + Variable renaming for clarity\r\n+ # Error handling of sensitive commands (mkdir, tar, scp ...)",
       "file_url": "https://piwigo.org/ext/upload/extension-573/revision-3078/albumSync.sh.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3078"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3078",
+      "piwigo_compat": [
+        "2.2"
+      ]
     },
     "ApertureToPiwigo.pkg": {
       "filename": "ApertureToPiwigo.pkg.zip",
@@ -42,7 +48,10 @@
       "revision_description": "- a small improvement on transmitted file names.",
       "file_url": "https://piwigo.org/ext/upload/extension-598/revision-4559/ApertureToPiwigo.pkg.zip",
       "download_url": "https://piwigo.org/ext/download.php?rid=4559",
-      "thumbnail": "thumbnails/ApertureToPiwigo.jpg"
+      "thumbnail": "thumbnails/ApertureToPiwigo.jpg",
+      "piwigo_compat": [
+        "2.5"
+      ]
     },
     "batch_all": {
       "filename": "batch_all.zip",
@@ -55,7 +64,10 @@
       "extension_description": "Tool written in bash.\r\n\r\nProceeds a directory an its subdirectory to resize and turn according to EXIF informations all JPEG pictures (more can be added easily), convert all MPEG and AVI (more can be added very easily) to FLV, generate thumbnails for both photos and videos.\r\n\r\nUsage: batch_all src_directory dest_directory\r\n\r\nThis has been mainly inspired by Taltan's utility. Many thanks!",
       "revision_description": "First version",
       "file_url": "https://piwigo.org/ext/upload/extension-208/revision-699/batch_all.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=699"
+      "download_url": "https://piwigo.org/ext/download.php?rid=699",
+      "piwigo_compat": [
+        "1.7"
+      ]
     },
     "BATCH_OPTIMISATEUR_installation": {
       "filename": "BATCH_OPTIMISATEUR_installation.zip",
@@ -69,7 +81,16 @@
       "revision_description": "Complete rewrite of the source code. Improvements, bug fixes, source code now visible, and antivirus software no longer detects Batch_Optimisateur as a virus!\r\n\r\nSimplified code, plenty of comments, external modules are supported...\r\nIn short, v6 should bring the long-awaited graphical interface.",
       "file_url": "https://piwigo.org/ext/upload/extension-109/revision-1636/BATCH_OPTIMISATEUR_installation.zip",
       "download_url": "https://piwigo.org/ext/download.php?rid=1636",
-      "thumbnail": "thumbnails/Batch_Optimisateur.jpg"
+      "thumbnail": "thumbnails/Batch_Optimisateur.jpg",
+      "piwigo_compat": [
+        "2.1",
+        "2.0",
+        "1.7",
+        "1.6",
+        "1.5",
+        "1.4",
+        "1.3"
+      ]
     },
     "BuildPWGPicture": {
       "filename": "BuildPWGPicture.zip",
@@ -82,7 +103,13 @@
       "extension_description": "From source directory, this tool allows you to build a ready structure for FTP transfer including thumbnails, normal, high definition pictures and index.php files.\r\n\r\nXnView must be installed.\r\n\r\nThe +:\r\n  - mass treatment\r\n  - use of other line command program\r\n",
       "revision_description": "Try me!\r\n",
       "file_url": "https://piwigo.org/ext/upload/extension-75/revision-120/BuildPWGPicture.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=120"
+      "download_url": "https://piwigo.org/ext/download.php?rid=120",
+      "piwigo_compat": [
+        "1.6",
+        "1.5",
+        "1.4",
+        "1.3"
+      ]
     },
     "crea_arbo_piwigo.v2.bat": {
       "filename": "crea_arbo_piwigo.v2.bat.zip",
@@ -95,7 +122,10 @@
       "extension_description": "Créarbo_piwigo\r\n\r\nWhen I started using Piwigo I could not find my account with the other tools here and happily installed pLoader (which no longer works ^ ^).  So, listening to my courage (and curiosity), I created my own utility.\r\nThis is a first draft - so it can be improved significantly.\r\n\r\nThis is a \"simple\" .bat (batch) file, i.e. a set of shell commands associated with the Window's utility, Nconvert.exe, already known here (Pierre-E Gougelet).\r\n\r\n\r\nDESCRIPTION:\r\n\r\nMy goal was to make it really easy to use.\r\nThis script has the following functions:\r\n\r\n- Automatic creation of the tree.\r\n---------. Converted\r\n        | ------. Thumbnail\r\n        | ------. Pwg_high\r\n\r\n- Folder \"Converted\" to be placed in the same directory as\r\nthe selected directory or selected files\r\n(. is the selected directory)\r\nThis is automatically done!\r\n\r\n- File processing and conversion of all three files is at once, and \"NT-\" is prefixed to thumbnail names.\r\n\r\n- The batch file can be edited directly, easily providing customization.\r\nThe different parameters (compression formats, treatment options) are more clustered at the beginning of the file.\r\n\r\n- It's very simple to use: just drag files or folder to 'crea_arbo_piwigo.bat' and voila! \r\n\r\n- The batch file can be anywhere and is especially useful on the \"sendTo\" menu (see below).\r\n\r\n- The script creates a summary file, \"contenu.txt.\"\r\n\r\n\r\nACCURACY:\r\n\r\nI designed this script for my needs but also included \"useless\" (for me) options. For example I routinely use jpeg formatted pictures on the Web, so didn't need to include other formats.\r\nI do not insist on only one input. Two possibilities - directory or file selection - for input gives choice.\r\nOPT is the variable corresponding to the processing options in NConvert. Again I use the most qualitative and/or obvious: keep the ratio of dimensions, \"opthuff-\" and \"-rtype lanczos\" arguments for jpeg quality.\r\nParticularity, the \"-32bit\" on processing the files. This allows PNG format (and others?) that have an alpha channel.\r\nKeep in mind that everything is adaptable by editing the parameters located at the beginning of the file.\r\n\r\n\r\nUSE MENU SENDTO:\r\n\r\nThe menu \"SendTo\" can make available various shortcuts to programs, folders, or whatever. It's so universally available through the context menu (right click).\r\nThe trick is to stick our batch file (or a shortcut to it) in the menu.\r\n\r\nWith XP, it's easy to add to the \"SendTo\" directory located in the user's directory in the 'Documents and Settings' directory.\r\n\r\nWith Windows 7 (and maybe Vista):\r\nThe directory is located here:\r\nC:\\Users\\[username]\\AppData\\Roaming\\Microsoft\\Windows\\SendTo\r\n\r\nYou need full permissions to that folder to be able to copy a shortcut or file.\r\n\r\n\r\nDIRECTORY of XnView:\r\n\r\nSimilarly with Windows 7 there is a peculiarity.\r\nXnview will be (pending a 64bit version) in the directory \r\n\"C:\\Program Files(x86)\\XnView\\\".\r\nRemember to change this path - even if you do a default installation.",
       "revision_description": "Créarbo_piwigo\r\n\r\nThis is a \"simple\" .bat (batch) file, i.e. a set of shell commands associated with the Window's utility, Nconvert.exe, which is well known here (Pierre-e Cougelet).\r\n\r\nWhen I started using Piwigo I could not find my account with the other tools here and happily installed pLoader (which no longer works ^ ^). I wanted to create my own utility.\r\n\r\nIn a second step - quite satisfied with my utility - but working more often with atypical image formats (panoramic, basically) I wanted to add more. In fact, I wanted to have HD (High Definition) pictures really HD!\r\n\r\n\r\nGENERAL DESCRIPTION:\r\n\r\nMy goal was to make it really easy to use.\r\nThis script has the following functions:\r\n\r\n- Automatic creation of the tree.\r\n---------. Converted\r\n| ------. Thumbnail\r\n| ------. Pwg_high\r\n\r\n- Folder \"Converted\" to be placed in the same directory as\r\nthe selected directory or selected files\r\n(. is the selected directory)\r\nThis is automatically done!\r\n\r\n- File processing and conversion of all three files is at once, and \"NT-\" is prefixed to thumbnail names.\r\n\r\n- The batch file can be edited directly, easily providing customization.\r\nThe different parameters (compression formats, treatment options) are more clustered at the beginning of the file.\r\n\r\n- It's very simple to use: just drag files or folder to 'crea_arbo_piwigo.bat' and voila! \r\n\r\n- The batch file can be anywhere and is especially useful on the \"sendTo\" menu (see below).\r\n\r\n- The script creates a summary file, \"contenu.txt.\"\r\n\r\n\r\nACCURACY:\r\n\r\nI designed this script for my needs but also included \"useless\" (for me) options. For example I routinely use jpeg formatted pictures on the Web, so didn't need to include other formats.\r\nIt seems to me that this practice is very common and, having said that, especially so for a photo gallery. Furthermore, it allows to significantly simplify the script, and, thus, its performance.\r\n\r\nThe High Definition format is set at 1280 X 851. (Personal choice but offers good quality while being easy to use.)\r\n\r\nFiles used as input variable \"in\" can be defined.\r\nSet \"in\" can be set equal to one these file formats: *.jpg, *.jpe, *.gif, *.bmp, *.png, *.tif, *.tiff\r\nIt is only used for sorting files to process. It can be set with \"set in = *. *\" to process every file.\r\n\r\nOPT is the variable corresponding to the processing options in NConvert. Again I use the most qualitative and/or obvious: keep the ratio of dimensions, \"opthuff-\" and \"-rtype lanczos\" arguments for jpeg quality.\r\n\r\nParticularity, the \"-32bit\" on processing the files. This allows PNG format (and others?) that have an alpha channel. Of course jpeg files do not keep this layer (alpha channel) but it's necessary for PNG files with transparency.\r\n\r\n\r\nPROCESSING ATYPICAL FORMATS (v2):\r\n\r\nThis part is almost the only change from version 1. So nothing changed except size of HD photos such as atypical vistas and squares. In fact, anything having a width/height ratio different from than the standard 4/3.\r\n\r\nTo do this the only effective technique I've found is to accurately calculate the W/H, which requires the extraction of these values ​​and then applying the \"good\" value when processing the HD image.\r\n\r\nStep 1: Find the values ​​W & H\r\nBecause of what sometimes happens with files with no tags, and also that neither Windows nor DOS provides this information, we use NConvert again to get this information.\r\nAlthough fairly comprehensive, this utility does not provide this information directly but through a variable \"info.\"\r\nAfter struggling with DOS commands, I was able to make it work. Look at the code, largely commented, for more info.\r\n\r\nStep 2: Give the appropriate width or height.\r\nAs there is no perfect image size, input is needed by the utility.\r\nBasically it resolves to variable high definition images needing to adapt to the display dimensions.\r\nIn practice, the solution boils down to four possibilities: more or less than 1280 pixels wide, more or less than 851 pixels high.\r\n\r\n                                          ---------------------------------------\r\n\r\nUSE FILE SENDTO:\r\n\r\nThe menu \"SendTo\" can make available various shortcuts to programs, folders, or whatever. It's so universally available through the context menu (right click).\r\nThe trick is to stick our batch file (or a shortcut to it) in the menu.\r\n\r\nWith XP, it's easy to add to the \"SendTo\" directory located in the user's directory in the 'Documents and Settings' directory.\r\n\r\nWith Windows 7 (and maybe Vista):\r\nThe directory is located here:\r\nC:\\Users\\[username]\\AppData\\Roaming\\Microsoft\\Windows\\SendTo\r\nThere is a shortcut blocked in [username]: do not get excited over ;).\r\n\r\nYou need full permissions to that folder to be able to copy a shortcut or file.\r\n\r\nOpen the \"Properties\" panel, go to the \"Security\" tab, click \"Edit.\"\r\nIn this new panel click \"Add\" and then type your exact connection name in the third panel (or \"Search\"). Accept in the second panel and then click on your name, check \"Full Control\" in the column \"Allow\".  Accept and confirm again. Finally it's all good!\r\n\r\n\r\nDIRECTORY of XnView:\r\n\r\nSimilarly with Windows 7 there is a peculiarity.\r\nXnview will be (pending a 64bit version) in the directory \"C:\\Program Files(x86)\\XnView\\\" instead of \"C:\\Program Files\\XnView\\\".\r\nRemember to adjust this path in the script if you're still on XP.  Just remove \"rem\" in front of the one line and put it before the other.",
       "file_url": "https://piwigo.org/ext/upload/extension-389/revision-3303/crea_arbo_piwigo.v2.bat.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3303"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3303",
+      "piwigo_compat": [
+        "2.3"
+      ]
     },
     "encadre_image-0.7": {
       "filename": "encadre_image-0.7.zip",
@@ -109,7 +139,12 @@
       "revision_description": "- added recursive processing of input directories\r\n- rewrote result panel to support this addition.\r\n- removed the 10-frame limit (now limited only by available memory)\r\n- removed the 10-output limit (now limited only by available memory)\r\n- various bug fixes (including in part the Windows display bug, less annoying now)",
       "file_url": "https://piwigo.org/ext/upload/extension-79/revision-146/encadre_image-0.7.zip",
       "download_url": "https://piwigo.org/ext/download.php?rid=146",
-      "thumbnail": "thumbnails/Encadre_Image.jpg"
+      "thumbnail": "thumbnails/Encadre_Image.jpg",
+      "piwigo_compat": [
+        "1.6",
+        "1.5",
+        "1.4"
+      ]
     },
     "flop_style_2.3": {
       "filename": "flop_style_2.3.zip",
@@ -123,7 +158,12 @@
       "revision_description": "- Updated for Piwigo 2.4\r\nLooks amazing with the new multi-size photos and 'Elegant' theme!\r\n\r\n- All of the templates are based on the defined sized but can set parameters like the cropping or the height... so play with it!",
       "file_url": "https://piwigo.org/ext/upload/extension-231/revision-3543/flop_style_2.3.zip",
       "download_url": "https://piwigo.org/ext/download.php?rid=3543",
-      "thumbnail": "thumbnails/flop_style.jpg"
+      "thumbnail": "thumbnails/flop_style.jpg",
+      "piwigo_compat": [
+        "2.6",
+        "2.5",
+        "2.4"
+      ]
     },
     "iPhotoToPiwigo.pkg": {
       "filename": "iPhotoToPiwigo.pkg.zip",
@@ -137,7 +177,15 @@
       "revision_description": "- solve on some computer the install program bug.",
       "file_url": "https://piwigo.org/ext/upload/extension-592/revision-5016/iPhotoToPiwigo.pkg.zip",
       "download_url": "https://piwigo.org/ext/download.php?rid=5016",
-      "thumbnail": "thumbnails/iPhotoToPiwigo.jpg"
+      "thumbnail": "thumbnails/iPhotoToPiwigo.jpg",
+      "piwigo_compat": [
+        "2.10",
+        "2.9",
+        "2.8",
+        "2.7",
+        "2.6",
+        "2.5"
+      ]
     },
     "MacShareToPiwigo.pkg": {
       "filename": "MacShareToPiwigo.pkg.zip",
@@ -151,7 +199,13 @@
       "revision_description": "- Some improvements and corrections.",
       "file_url": "https://piwigo.org/ext/upload/extension-804/revision-6090/MacShareToPiwigo.pkg.zip",
       "download_url": "https://piwigo.org/ext/download.php?rid=6090",
-      "thumbnail": "thumbnails/MacShareToPiwigo.jpg"
+      "thumbnail": "thumbnails/MacShareToPiwigo.jpg",
+      "piwigo_compat": [
+        "2.10",
+        "2.9",
+        "2.8",
+        "2.7"
+      ]
     },
     "media-pump": {
       "filename": "media-pump.zip",
@@ -165,7 +219,13 @@
       "revision_description": "* Added the ability to easily add tags to images and videos prior to uploading to server.\r\n* Specify maximum width and height of image size under preferences or indicate to upload full size image rather that converting image to smaller size.\r\n* French language support.\r\n* Provide better information when an image or video fails to convert or upload; a \"View Details\" button will be displayed in the table to display conversion logs and errors.\r\n* Provided more documentation information in a README.md / README.html file.\r\n* Other minor bug fixes.",
       "file_url": "https://piwigo.org/ext/upload/extension-828/revision-5844/media-pump.zip",
       "download_url": "https://piwigo.org/ext/download.php?rid=5844",
-      "thumbnail": "thumbnails/Media_Pump_-_Windows_Linux_Mac.jpg"
+      "thumbnail": "thumbnails/Media_Pump_-_Windows_Linux_Mac.jpg",
+      "piwigo_compat": [
+        "2.10",
+        "2.9",
+        "2.8",
+        "2.7"
+      ]
     },
     "mod_Rvm_2_0": {
       "filename": "mod_Rvm_2_0.zip",
@@ -178,7 +238,10 @@
       "extension_description": "This MOD is a admin tool making it possible to send a mail of confirmation of inscription to users selected in the users management interface. Very practical when one has a completely or partially private gallery and which requires that the admin validates the registrations. The mails are sent in the language chosen by the users in the personalization of their profile.\r\n\r\nThe registered users can then be warned by a pre formatted mail that their registration was validated by the admin and that they can now access to all the private and/or authorized categories.",
       "revision_description": "* Email text managed in the Admin panel (new menu)\r\n* Email text is inserted in MySql Database\r\n* Translation of messages is more easy (based on News MOD)",
       "file_url": "https://piwigo.org/ext/upload/extension-38/revision-67/mod_Rvm_2_0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=67"
+      "download_url": "https://piwigo.org/ext/download.php?rid=67",
+      "piwigo_compat": [
+        "1.5"
+      ]
     },
     "PHP_Optimisateur_1.4.2": {
       "filename": "PHP_Optimisateur_1.4.2.zip",
@@ -192,7 +255,13 @@
       "revision_description": "- Added 3 new languages",
       "file_url": "https://piwigo.org/ext/upload/extension-476/revision-3615/PHP_Optimisateur_1.4.2.zip",
       "download_url": "https://piwigo.org/ext/download.php?rid=3615",
-      "thumbnail": "thumbnails/PHP_Optimisateur.jpg"
+      "thumbnail": "thumbnails/PHP_Optimisateur.jpg",
+      "piwigo_compat": [
+        "2.3",
+        "2.2",
+        "2.1",
+        "2.0"
+      ]
     },
     "PhpWebGallery_create_v3.0.1": {
       "filename": "PhpWebGallery_create_v3.0.1.zip",
@@ -206,7 +275,11 @@
       "revision_description": "Bash script for automatic generation of PhpWebGallery galleries for Linux\r\n\r\n26/08/07 - v3.0.1\r\n=> Added thumbnail compression variable\r\n\r\n23/07/07 - v3.0\r\n=> Reorganization\r\n=> Added recursive folder processing feature\r\n=> Added standalone functionality (without folder or file selection)\r\n\r\n23/07/07 - v2.1\r\n=> Fixed photo orientation bug with filenames containing spaces\r\n\r\n17/07/07 - v2.0\r\n=> Added various pre-execution tests\r\n=> Added zenity interface\r\n\r\n02/09/06 - v1.0\r\n=> Initial release",
       "file_url": "https://piwigo.org/ext/upload/extension-150/revision-427/PhpWebGallery_create_v3.0.1.zip",
       "download_url": "https://piwigo.org/ext/download.php?rid=427",
-      "thumbnail": "thumbnails/PhpWebGallery_create.jpg"
+      "thumbnail": "thumbnails/PhpWebGallery_create.jpg",
+      "piwigo_compat": [
+        "1.7",
+        "1.6"
+      ]
     },
     "PHPWG-tools": {
       "filename": "PHPWG-tools.zip",
@@ -219,7 +292,11 @@
       "extension_description": "Suite of Perl scripts that can make your usage of phpwebgallery a lot easier.\r\n\r\nCurrently includes:\r\n\r\n* createPackage: script that makes the creation/maintenance of extensions packages a lot easier (intended to be used by extension developers).\r\n\r\nTested on Linux, should work on Mac OS X. Doesn't work on Windows.\r\n\r\nDependencies:\r\n_ Perl 5\r\n_ diff\r\n",
       "revision_description": "Now containing only createPackage. See changelogs for further details.",
       "file_url": "https://piwigo.org/ext/upload/extension-81/revision-139/PHPWG-tools.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=139"
+      "download_url": "https://piwigo.org/ext/download.php?rid=139",
+      "piwigo_compat": [
+        "1.6",
+        "1.5"
+      ]
     },
     "Picasa2Piwigo - version 1.4 installer - multi language": {
       "filename": "Picasa2Piwigo - version 1.4 installer - multi language.zip",
@@ -232,7 +309,16 @@
       "extension_description": " Picasa2Piwigo allows Picasa users (Windows version) to upload photos directly to their Piwigo server.\r\n\r\nFeatures:\r\n     -Easily transfer multiple photos and albums from Picasa to Piwigo.\r\n     -Transfers photos, face tags, tags, photo captions, and album descriptions from Picasa to existing or new albums in Piwigo.",
       "revision_description": "-Improved handling of UTF-8 strings in people tags\r\n-Accommodate up to 2,000 Picasa people tags\r\n-Eliminate HTTP error 403\r\n-Improved error handling\r\n-Application dialog box takes focus after uploading is complete\r\n-Better rejection of non-photo files\r\n-Minor bug fixes and logging improvements",
       "file_url": "https://piwigo.org/ext/upload/extension-680/revision-5385/Picasa2Piwigo - version 1.4 installer - multi language.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=5385"
+      "download_url": "https://piwigo.org/ext/download.php?rid=5385",
+      "piwigo_compat": [
+        "2.10",
+        "2.9",
+        "2.8",
+        "2.7",
+        "2.6",
+        "2.5",
+        "2.4"
+      ]
     },
     "PicasaFaceTagExtraction1_0.msi": {
       "filename": "PicasaFaceTagExtraction1_0.msi.zip",
@@ -245,7 +331,10 @@
       "extension_description": "The tool, Picasa Face Tag Extraction, can be used to export face tags from photos managed by Picasa and then those tags can be attached to photos within Piwigo. Afterwards, photos in Piwigo can be viewed or searched by face tag. ",
       "revision_description": "Initial version.",
       "file_url": "https://piwigo.org/ext/upload/extension-672/revision-3988/PicasaFaceTagExtraction1_0.msi.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3988"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3988",
+      "piwigo_compat": [
+        "2.4"
+      ]
     },
     "piwigo-kodi.0.3": {
       "filename": "piwigo-kodi.0.3.zip",
@@ -258,7 +347,12 @@
       "extension_description": "This is a sample plugin that will allow browsing a piwigo server from within Kodi media center (formally XBMC)\r\n\r\nStill in alpha!",
       "revision_description": "Fixed browsing subcategories\r\nFixed 'Random Images' option\r\nImages & subcategories now displayed in same view (only on first page)\r\nAdded paging utilizing the new 'max page size' setting\r\nNo longer alerts when logging in as guest or without username\r\nBetter error handling",
       "file_url": "https://piwigo.org/ext/upload/extension-770/revision-5059/piwigo-kodi.0.3.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=5059"
+      "download_url": "https://piwigo.org/ext/download.php?rid=5059",
+      "piwigo_compat": [
+        "2.6",
+        "2.5",
+        "2.4"
+      ]
     },
     "piwigo_import_tree.pl": {
       "filename": "piwigo_import_tree.pl.zip",
@@ -271,7 +365,20 @@
       "extension_description": "Remote synchronization. piwigo_import_tree.pl script takes a directory as input and sends it to Piwigo. The directory can contain sub-directories. You can execute the script twice on the same directory and it will only send what's new to Piwigo.",
       "revision_description": "* Compatible with Piwigo 2.6\r\n* Write a local cache in .piwigo_import_tree.txt files\r\n* new options --only_write_cache, --reload_properties, \r\n--debug, --short_lines",
       "file_url": "https://piwigo.org/ext/upload/extension-606/revision-4941/piwigo_import_tree.pl.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=4941"
+      "download_url": "https://piwigo.org/ext/download.php?rid=4941",
+      "piwigo_compat": [
+        "16",
+        "15",
+        "14",
+        "13",
+        "12",
+        "11",
+        "2.10",
+        "2.9",
+        "2.8",
+        "2.7",
+        "2.6"
+      ]
     },
     "piwigo_refresh": {
       "filename": "piwigo_refresh.zip",
@@ -284,7 +391,12 @@
       "extension_description": "Since i upload all my Android Photos via FolderSync and SSH, they are already on the Server in the right place. I couldn't find a proper Commandline Tool to trigger only the Syncronization of this Incoming Folder to Piwigo. So i have tried too write my own small Script. I have used piwigo_import_tree.pl as inspiration since this is my first try with a Perl Script.\r\n\r\nIn my case i run the Script via a Cronjob, but maybe later i switch to inotify or anything similar. You can run the Script manually or via Cron like this example:\r\n\r\nperl /media/hdd/piwigo_refresh.pl --base_url=http://localhost:81/piwigo/ --user=your_username --password=your_password --directory=\"absolute_path_to_your_ssh_upload_dir\" --caddie=0 --privacy_level=4 --cat=your_category_id --subcat=1\r\n\r\nIf you find Problems, please let me know. I will try to solve them.",
       "revision_description": "First Release",
       "file_url": "https://piwigo.org/ext/upload/extension-855/revision-6130/piwigo_refresh.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=6130"
+      "download_url": "https://piwigo.org/ext/download.php?rid=6130",
+      "piwigo_compat": [
+        "2.10",
+        "2.9",
+        "2.8"
+      ]
     },
     "PiwigoBook_1.2_Intel.mpkg": {
       "filename": "PiwigoBook_1.2_Intel.mpkg.zip",
@@ -298,7 +410,10 @@
       "revision_description": "- Update",
       "file_url": "https://piwigo.org/ext/upload/extension-468/revision-2376/PiwigoBook_1.2_Intel.mpkg.zip",
       "download_url": "https://piwigo.org/ext/download.php?rid=2376",
-      "thumbnail": "thumbnails/PiwigoBook_pour_MAC_Intel.jpg"
+      "thumbnail": "thumbnails/PiwigoBook_pour_MAC_Intel.jpg",
+      "piwigo_compat": [
+        "2.1"
+      ]
     },
     "PiwigoBook_1.2_Linux": {
       "filename": "PiwigoBook_1.2_Linux.zip",
@@ -312,7 +427,10 @@
       "revision_description": "- Unzip the file into your home directory.\r\n- Make the PiwigoBook file executable.\r\n\r\n- Some libraries may be missing... (on my LinuxMint I had to install libgssrpc.so.4, libkdb5.so.4, libcurl)\r\n\r\n\r\n",
       "file_url": "https://piwigo.org/ext/upload/extension-500/revision-2379/PiwigoBook_1.2_Linux.zip",
       "download_url": "https://piwigo.org/ext/download.php?rid=2379",
-      "thumbnail": "thumbnails/PiwigoBook_pour_Linux.jpg"
+      "thumbnail": "thumbnails/PiwigoBook_pour_Linux.jpg",
+      "piwigo_compat": [
+        "2.1"
+      ]
     },
     "PiwigoBook_1.2_Universel.mpkg": {
       "filename": "PiwigoBook_1.2_Universel.mpkg.zip",
@@ -326,7 +444,10 @@
       "revision_description": "- Update",
       "file_url": "https://piwigo.org/ext/upload/extension-473/revision-2377/PiwigoBook_1.2_Universel.mpkg.zip",
       "download_url": "https://piwigo.org/ext/download.php?rid=2377",
-      "thumbnail": "thumbnails/PiwigoBook_pour_MAC_Universelle.jpg"
+      "thumbnail": "thumbnails/PiwigoBook_pour_MAC_Universelle.jpg",
+      "piwigo_compat": [
+        "2.1"
+      ]
     },
     "PiwigoBook_1_2_setup.exe": {
       "filename": "PiwigoBook_1_2_setup.exe.zip",
@@ -340,7 +461,10 @@
       "revision_description": "- Update",
       "file_url": "https://piwigo.org/ext/upload/extension-470/revision-2378/PiwigoBook_1_2_setup.exe.zip",
       "download_url": "https://piwigo.org/ext/download.php?rid=2378",
-      "thumbnail": "thumbnails/PiwigoBook_pour_Windows.jpg"
+      "thumbnail": "thumbnails/PiwigoBook_pour_Windows.jpg",
+      "piwigo_compat": [
+        "2.1"
+      ]
     },
     "piwigomedia.0.9.6": {
       "filename": "piwigomedia.0.9.6.zip",
@@ -351,7 +475,10 @@
       "extension_description": "PiwigoMedia is a WordPress plugin that allows easy insertion and linking of images hosted in a Piwigo site, into WordPress posts, using the TinyMCE editor.\r\nThe main advantages of PiwigoMedia are:\r\n* Simplicity - simple to use and configure;\r\n* No duplicated media - images are linked from Piwigo’s site, nothing is imported into WordPress;\r\n* Independency - WordPress and Piwigo don’t have to be installed on the same server since PiwigoMedia uses Piwigo’s webapi.",
       "note": "Previous revision (0.9.6); latest on PEM is 0.9.8 (rid 2804) but its download returns 404",
       "download_url": "https://piwigo.org/ext/extension_view.php?eid=501",
-      "thumbnail": "thumbnails/PiwigoMedia.jpg"
+      "thumbnail": "thumbnails/PiwigoMedia.jpg",
+      "piwigo_compat": [
+        "2.1"
+      ]
     },
     "piwigopress.2.31": {
       "filename": "piwigopress.2.31.zip",
@@ -365,7 +492,14 @@
       "revision_description": "PiwigoPress is back\r\n====================\r\n\r\nSince the last announcement here many things have changed, and many releases have been made. First of all, vpiwigo has handed over maintainership to me. Thanks a lot to him for his great work!\r\n\r\nListing the changes since 1.04, please see the changelog at the WordPress site for details: https://wordpress.org/plugins/piwigopress/changelog/\r\n\r\nDevelopment is now done on github, and everyone is invited to send requests, bug reports, suggesions, and of course code, via github's issue system:\r\nhttps://github.com/norbusan/piwigopress\r\n\r\n\r\n",
       "file_url": "https://piwigo.org/ext/upload/extension-316/revision-5548/piwigopress.2.31.zip",
       "download_url": "https://piwigo.org/ext/download.php?rid=5548",
-      "thumbnail": "thumbnails/PiwigoPress.jpg"
+      "thumbnail": "thumbnails/PiwigoPress.jpg",
+      "piwigo_compat": [
+        "2.10",
+        "2.9",
+        "2.8",
+        "2.7",
+        "2.6"
+      ]
     },
     "prepare21upgrade_1": {
       "filename": "prepare21upgrade_1.zip",
@@ -378,7 +512,14 @@
       "extension_description": "Prepare your Piwigo (or PhpWebGallery) for upgrade to release 2.1.",
       "revision_description": "Initial revision:\r\n* compatible with any release from 1.4.0 to 2.0.9\r\n* PHP 4 compatible",
       "file_url": "https://piwigo.org/ext/upload/extension-391/revision-1634/prepare21upgrade_1.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1634"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1634",
+      "piwigo_compat": [
+        "2.0",
+        "1.7",
+        "1.6",
+        "1.5",
+        "1.4"
+      ]
     },
     "pywiUpload-0.8": {
       "filename": "pywiUpload-0.8.zip",
@@ -391,7 +532,10 @@
       "extension_description": "Python script which allows to generate a gallery for Piwigo and to upload it to a server by FTP.\r\nOnly tested under Linux but it should work on the other OS (see README for the dependencies to install).\r\n\r\nIt includes the following features:\r\n- option to generate squared thumbnails\r\n- upload with a minimal interactive FTP client\r\n- interactive command line mode + command line options and a configuration file\r\n- rename images\r\n- insert a copyright\r\n\r\nsee the README for all details.\r\n",
       "revision_description": "- bugfix for metadata copy (thanks to JCV for the report)\r\n- manage the new and old versions of pyexiv2 (lib for metadata)",
       "file_url": "https://piwigo.org/ext/upload/extension-300/revision-1763/pywiUpload-0.8.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1763"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1763",
+      "piwigo_compat": [
+        "2.1"
+      ]
     },
     "Rep2Thumb_0.5": {
       "filename": "Rep2Thumb_0.5.zip",
@@ -404,7 +548,13 @@
       "extension_description": "Rep2Thumb is a well-optimized shell script that creates your gallery automatically (directory generation, thumbnails, pwg_high photos, ...).\r\n\r\ncf.: http://forum.phpwebgallery.net/viewtopic.php?id=5522\r\n\r\nCompatibility note: compatible with all versions higher than 1.5; I cannot guarantee compatibility with earlier versions.\r\nHowever, I doubt there are major changes since directory names are fully configurable.\r\n\r\nThe different ways to use this script:\r\n\r\n1/ Run the script with no parameters: sh Rep2Thumb.sh\r\nThis is the simplest solution, since all parameters and options will be automatically prompted and explained.\r\nHowever, it is strongly recommended to provide at least the first parameter, namely the directory of photos to add (cf. 2/).\r\n\r\n2/ Run the script with just the directory of photos to add: sh Rep2Thumb.sh /var/data/Photos/2005/Noel\r\nThis is the most convenient solution, since the directory of photos to add is already specified;\r\nonly a few parameters and options will be prompted and explained.\r\n\r\n3/ Run the script with all parameters: sh Rep2Thumb.sh /var/data/Photos/2005/Noel Noel2005 1 o\r\nThis is the fastest solution, but it requires you to know the parameters well (described below).\r\n\r\n\r\nThe parameters:\r\n\t- Parameter 1 = photos directory:\r\nEnter the full path here from the script or from the root, starting with '/'.\r\n\t\r\n\t- Parameter 2 = gallery name:\r\nChoose your gallery name here.\r\nTo add it as a sub-category, do as follows: 'Existing_Gallery/New_sub_category'.\r\nEnter the gallery name without trailing '/'.\r\n\r\n\t- Parameter 3 = recursion depth for reading the source photos directory:\r\nIf you want recursive processing of your source directory, give a maximum depth number between 2 and 5; otherwise enter 1.\r\nWARNING: all images found will be placed in the same gallery without tree structure!\r\n(to preserve a tree structure, do it in multiple passes)\r\n\r\n\t- Parameter 4 = high-definition photo handling:\r\nChoose here whether you want to copy the original high-definition photos (y/n).\r\n\r\n\r\nOperation:\r\n\r\n1/ The script makes a copy of all photos in the configured PhpWebGallery directory.\r\n2/ The script copies high-definition photos if requested.\r\n3/ The script modifies the size of WebGallery photos for fast and clear display.\r\n4/ The script creates thumbnails in the configured directory.\r\n5/ The script can also embed a copyright in your photos.\r\n\r\n\r\nPrerequisites:\r\n\r\nYou must have ImageMagick installed beforehand.\r\nFor Debian users, a simple apt-get install imagemagick will suffice.\r\n\r\nNB1: the script DOES NOT modify the original photos directory in any way.\r\nNB2: the script is interactive in case of problems or missing parameters.\r\n\r\n\r\nFor a question, correction, or improvement, contact me by mail or via the PWG forum.\r\nhttp://forum.phpwebgallery.net/viewtopic.php?id=5522",
       "revision_description": "11/05/2008 : v0.5\r\n- Compatibility verification with new versions\r\n\r\n20/06/2007 : v0.5\r\n- Added embedded-copyright functionality in photos.\r\n- Code optimization.\r\n",
       "file_url": "https://piwigo.org/ext/upload/extension-28/revision-258/Rep2Thumb_0.5.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=258"
+      "download_url": "https://piwigo.org/ext/download.php?rid=258",
+      "piwigo_compat": [
+        "2.0",
+        "1.7",
+        "1.6",
+        "1.5"
+      ]
     },
     "Stats_IP_Excluder_1_1": {
       "filename": "Stats_IP_Excluder_1_1.zip",
@@ -417,7 +567,10 @@
       "extension_description": "This Mod allows to filter complete IP or range of IP in the stats display. It doesn't block the logs in the database! Only the stats display is filtered.",
       "revision_description": "- Multiple entry enhancement\r\n\r\nEx: $conf['Ip_Exclude'] = array('76.6.%','74.6.25.2');\r\n\r\nTo stop the exclusion, leave the variable empty: $conf['Ip_Exclude'] = array();",
       "file_url": "https://piwigo.org/ext/upload/extension-107/revision-187/Stats_IP_Excluder_1_1.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=187"
+      "download_url": "https://piwigo.org/ext/download.php?rid=187",
+      "piwigo_compat": [
+        "1.6"
+      ]
     },
     "tools_bar_0.2": {
       "filename": "tools_bar_0.2.zip",
@@ -430,7 +583,10 @@
       "extension_description": "The purpose of this module is to provide a toolbar for publishing news with the News 3 final mod. This bar generates BBcode usable with News 3. To create this mod I based my work on:\r\nhttp://developpeur.journaldunet.com/tutoriel/css/020219css_barreoutils.shtml",
       "revision_description": "Added functions:\r\n - Comment;\r\n - Code.\r\nNew icons from http://www.famfamfam.com.\r\nRefocuses the text block when clicking a button.",
       "file_url": "https://piwigo.org/ext/upload/extension-29/revision-41/tools_bar_0.2.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=41"
+      "download_url": "https://piwigo.org/ext/download.php?rid=41",
+      "piwigo_compat": [
+        "1.5"
+      ]
     },
     "tools_bar_cat": {
       "filename": "tools_bar_cat.zip",
@@ -442,7 +598,10 @@
       "author_name": "flipflip",
       "extension_description": "This module adds a formatting toolbar above the description field of a category. No need to know HTML; this bar provides the main functions, plus two small buttons at the bottom of the field allow enlarging/reducing this area for better visibility.\r\n\r\nPlease use the forum for bugs or suggestions: http://forum.phpwebgallery.net/viewtopic.php?pid=29896#p29896",
       "file_url": "https://piwigo.org/ext/upload/extension-33/revision-45/tools_bar_cat.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=45"
+      "download_url": "https://piwigo.org/ext/download.php?rid=45",
+      "piwigo_compat": [
+        "1.5"
+      ]
     }
   }
 }
