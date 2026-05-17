@@ -31,11 +31,11 @@ for ($i = 1; $i <= $loop; $i++) {
     } else {
         $catstr = "&cat_id=$catid" ;
     }
-    // echo "<li>loading : ".$url."ws.php?method=pwg.categories.getImages".$catstr.'&recursive='.$recur.'&format=php&per_page='.$by.'&order=id%20desc&page='.$page."</li>\n";
-    $response = pwg_get_contents( $url.'ws.php?method=pwg.categories.getImages'.$catstr.'&recursive='.$recur.'&format=php&per_page='.$by.'&order=id%20desc&page='.$page );
+    // echo "<li>loading : ".$url."ws.php?method=pwg.categories.getImages".$catstr.'&recursive='.$recur.'&format=json&per_page='.$by.'&order=id%20desc&page='.$page."</li>\n";
+    $response = pwg_get_contents( $url.'ws.php?method=pwg.categories.getImages'.$catstr.'&recursive='.$recur.'&format=json&per_page='.$by.'&order=id%20desc&page='.$page );
     $page++;
     if (!is_wp_error($response)) {
-        $thumbc = unserialize($response['body']);
+        $thumbc = json_decode($response['body'], true);
         /* try to fix loading for piwigo 2.6
         ** $pictures = $thumbc["result"][ "images"]["_content"]; */
         $pictures = $thumbc["result"][ "images"];

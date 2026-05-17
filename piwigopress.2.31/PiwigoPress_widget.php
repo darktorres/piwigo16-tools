@@ -58,14 +58,14 @@ echo $title;
 
 if ($thumbnail) {
 	// Make the Piwigo link
-	$callstr = $piwigo_url . 'ws.php?method=pwg.categories.getImages&format=php' . $options . '&recursive=true&order=' . $ordertype;
+	$callstr = $piwigo_url . 'ws.php?method=pwg.categories.getImages&format=json' . $options . '&recursive=true&order=' . $ordertype;
 	if ($orderasc == 'false') {
 		$callstr .= '%20DESC';
 	}
 	//var_dump($callstr);
 	$response = pwg_get_contents( $callstr );
 	if (!is_wp_error($response)) {
-		$thumbc = unserialize($response['body']);
+		$thumbc = json_decode($response['body'], true);
 		/* fix from http://wordpress.org/support/topic/piwigo-260-and-piwigopress-223
 		** for piwigo 2.6
 		$pictures = $thumbc["result"]["images"]["_content"];
@@ -138,10 +138,10 @@ if ($thumbnail) {
 
 if ($mbcategories == 'true') {
 	// Make the Piwigo category list
-	$response = pwg_get_contents( $piwigo_url 
-			. 'ws.php?method=pwg.categories.getList&format=php&public=true');
+	$response = pwg_get_contents( $piwigo_url
+			. 'ws.php?method=pwg.categories.getList&format=json&public=true');
 	if (!is_wp_error($response)) {
-		$cats = unserialize($response['body']);
+		$cats = json_decode($response['body'], true);
 		echo '<ul style="clear: both;"><li>' . __('Pictures categories','pwg') . '<ul>';
 		foreach ($cats["result"]["categories"] as $cat) {
 			echo '<li><a title="' . $cat['name'] . '" href="' . $piwigo_url . 'index.php?category/' . $cat['id'] . '">' . $cat['name'] . '</a></li>';

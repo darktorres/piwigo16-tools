@@ -114,9 +114,9 @@ function PiwigoPress_onephoto($parm) {
   if ($previous_url != $url) update_option( 'PiwigoPress_previous_url', $url );
   $deriv = array ( 'sq' => 'square', 'th' => 'thumb', 'sm' => 'small', 'xs' => 'xsmall', '2s' => '2small', 
            'me' => 'medium', 'la' => 'large', 'xl' => 'xlarge', 'xx' => 'xxlarge');
-  $response = pwg_get_contents( $url . 'ws.php?method=pwg.images.getInfo&format=php&image_id=' . $id);
+  $response = pwg_get_contents( $url . 'ws.php?method=pwg.images.getInfo&format=json&image_id=' . $id);
   if (!is_wp_error($response)) {
-    $thumbc = unserialize($response['body']);
+    $thumbc = json_decode($response['body'], true);
     //var_dump($thumbc);
     $div = '';
     if ($thumbc["stat"] == 'fail') {
